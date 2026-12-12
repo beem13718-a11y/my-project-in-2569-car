@@ -6,7 +6,7 @@
   <title><%= title %> | ระบบจัดการอู่ซ่อมรถ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Kanit:ital,wght@0,600;0,700;0,800;1,800&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <style>
@@ -46,21 +46,23 @@
       position: sticky;
       top: 0;
       z-index: 1050;
-      background: rgba(11, 17, 32, 0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 2px solid #0ea5e9;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
-      padding: 12px 0;
+      background:
+        linear-gradient(90deg, rgba(5, 8, 15, 0.78) 0%, rgba(7, 12, 23, 0.62) 45%, rgba(5, 8, 15, 0.78) 100%),
+        url('/images/hero-wheel-banner.svg') left center / cover no-repeat,
+        #0b0f17;
+      border-bottom: 1.5px solid rgba(56, 189, 248, 0.45);
+      padding: 18px 0;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
     }
     .taskbar-container {
-      max-width: 1320px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 0 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
     }
     .brand-link {
       display: flex;
@@ -69,77 +71,99 @@
       text-decoration: none;
     }
     .brand-crest {
-      width: 52px;
-      height: 52px;
+      width: 58px;
+      height: 58px;
       border-radius: 14px;
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      border: 2px solid #38bdf8;
+      background: radial-gradient(circle at 30% 30%, #1e293b 0%, #05080f 100%);
+      border: 2px solid #22d3ee;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 16px rgba(14, 165, 233, 0.35);
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.55), inset 0 0 12px rgba(250, 204, 21, 0.25);
     }
     .brand-name-th {
-      font-size: 1.28rem;
+      font-family: 'Kanit', 'Prompt', sans-serif;
+      font-size: 1.55rem;
       font-weight: 800;
-      color: #f8fafc;
-      line-height: 1.15;
+      font-style: italic;
+      background: linear-gradient(90deg, #ffffff 0%, #fde047 55%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.95));
+      letter-spacing: 0.4px;
+      line-height: 1.1;
     }
     .brand-name-sub {
+      font-family: 'Chakra Petch', sans-serif;
       font-size: 0.78rem;
-      color: #38bdf8;
-      font-weight: 600;
+      font-weight: 700;
+      color: #22d3ee;
+      text-shadow: 0 0 12px rgba(34, 211, 238, 0.8), 0 2px 6px rgba(0, 0, 0, 0.95);
+      letter-spacing: 1.4px;
+      margin-top: 2px;
     }
     .taskbar-nav {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      gap: 4px;
     }
     .taskbar-link {
-      color: #cbd5e1;
+      color: #ffffff;
       text-decoration: none;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       font-weight: 600;
-      padding: 8px 15px;
-      border-radius: 10px;
+      padding: 6px 12px;
+      border-bottom: 2px solid transparent;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
       transition: all 0.15s ease;
     }
     .taskbar-link:hover {
-      background: rgba(14, 165, 233, 0.15);
-      color: #38bdf8;
+      border-bottom-color: #38bdf8;
+      color: #7dd3fc;
     }
     .taskbar-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
     .btn-task-track {
-      background: linear-gradient(135deg, #059669, #10b981);
+      background: #10b981;
       color: #ffffff;
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      padding: 9px 16px;
-      border-radius: 12px;
+      padding: 8px 16px;
+      border-radius: 10px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      border: 1px solid #34d399;
+      gap: 7px;
+      border: 1.5px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-task-track:hover {
+      background: #059669;
+      color: #ffffff;
+      transform: translateY(-1px);
     }
     .btn-task-login {
-      background: linear-gradient(135deg, #0284c7, #2563eb);
+      background: #2563eb;
       color: #ffffff;
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      padding: 9px 16px;
-      border-radius: 12px;
+      padding: 8px 16px;
+      border-radius: 10px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      border: 1px solid #38bdf8;
+      gap: 7px;
+      border: 1.5px solid #93c5fd;
+      box-shadow: 0 0 14px rgba(59, 130, 246, 0.5);
+      transition: all 0.15s ease;
+    }
+    .btn-task-login:hover {
+      background: #1d4ed8;
+      color: #ffffff;
+      transform: translateY(-1px);
     }
     .login-main-area {
       flex: 1;
@@ -287,13 +311,14 @@
     <div class="taskbar-container">
       <a href="/" class="brand-link">
         <div class="brand-crest">
-          <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M14 36L20 22H44L50 36H14Z" stroke="#38BDF8" stroke-width="3" fill="rgba(56,189,248,0.15)"/>
-            <rect x="10" y="35" width="44" height="11" rx="4" fill="#38BDF8"/>
-            <circle cx="20" cy="46" r="5" fill="#090D16" stroke="#E2E8F0" stroke-width="3"/>
-            <circle cx="44" cy="46" r="5" fill="#090D16" stroke="#E2E8F0" stroke-width="3"/>
-            <path d="M8 54H56" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
-            <path d="M18 54V59M46 54V59" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+          <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 4L56 14V32C56 46 45 56 32 60C19 56 8 46 8 32V14L32 4Z" fill="#090d16" stroke="#22D3EE" stroke-width="3"/>
+            <path d="M32 10L50 18V31C50 42 42 50 32 53C22 50 14 42 14 31V18L32 10Z" fill="rgba(34,211,238,0.12)" stroke="#FDE047" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <path d="M18 35L23 23H41L46 35H18Z" fill="#FDE047" fill-opacity="0.22" stroke="#FDE047" stroke-width="2.2"/>
+            <rect x="16" y="34" width="32" height="9" rx="3.5" fill="#22D3EE"/>
+            <circle cx="23" cy="43" r="4.5" fill="#05080f" stroke="#FDE047" stroke-width="2.4"/>
+            <circle cx="41" cy="43" r="4.5" fill="#05080f" stroke="#FDE047" stroke-width="2.4"/>
+            <path d="M22 18L29 22M42 18L35 22" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
           </svg>
         </div>
         <div>
@@ -303,10 +328,10 @@
       </a>
 
       <nav class="taskbar-nav">
-        <a href="/#hero" class="taskbar-link"><i class="fa-solid fa-warehouse me-1"></i> หน้าแรกอู่</a>
-        <a href="/#services" class="taskbar-link"><i class="fa-solid fa-screwdriver-wrench me-1"></i> งานบริการซ่อม</a>
-        <a href="/#reviews" class="taskbar-link"><i class="fa-solid fa-star me-1"></i> รีวิวจากลูกค้า</a>
-        <a href="/#contact" class="taskbar-link"><i class="fa-solid fa-location-dot me-1"></i> ติดต่ออู่ &amp; แผนที่</a>
+        <a href="/#services" class="taskbar-link">หน้าแรกอู่</a>
+        <a href="/#services" class="taskbar-link">งานบริการซ่อม</a>
+        <a href="/#reviews" class="taskbar-link">รีวิวจากลูกค้า</a>
+        <a href="/#contact" class="taskbar-link">ติดต่ออู่</a>
       </nav>
 
       <div class="taskbar-actions">
