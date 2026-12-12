@@ -1114,3 +1114,109 @@ select.form-glass {
   color: #0F172A !important;
   border: 1.5px solid #64748B !important;
 }
+
+
+/* High-contrast text overrides for Light Mode */
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3,
+[data-theme="light"] h4,
+[data-theme="light"] h5,
+[data-theme="light"] h6,
+[data-theme="light"] .page-title,
+[data-theme="light"] .form-label,
+[data-theme="light"] strong,
+[data-theme="light"] b {
+  color: #0F172A !important;
+}
+
+[data-theme="light"] .text-muted,
+[data-theme="light"] small,
+[data-theme="light"] .small,
+[data-theme="light"] .text-muted i {
+  color: #334155 !important;
+}
+
+[data-theme="light"] .text-secondary {
+  color: #334155 !important;
+}
+
+[data-theme="light"] .text-primary {
+  color: #1D4ED8 !important;
+}
+
+[data-theme="light"] .text-info {
+  color: #0369A1 !important;
+}
+
+[data-theme="light"] .text-success {
+  color: #047857 !important;
+}
+
+[data-theme="light"] .text-warning {
+  color: #B45309 !important;
+}
+
+[data-theme="light"] .text-danger {
+  color: #B91C1C !important;
+}
+
+[data-theme="light"] .bg-dark,
+[data-theme="light"] .bg-dark.bg-opacity-50,
+[data-theme="light"] .bg-dark.bg-opacity-25 {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+  border: 1px solid #94A3B8 !important;
+}
+
+[data-theme="light"] .badge.bg-warning.bg-opacity-25 {
+  color: #92400E !important;
+  border-color: #D97706 !important;
+}
+
+[data-theme="light"] .badge.bg-info.bg-opacity-25 {
+  color: #075985 !important;
+  border-color: #0284C7 !important;
+}
+
+[data-theme="light"] .badge.bg-success.bg-opacity-25 {
+  color: #065F46 !important;
+  border-color: #059669 !important;
+}
+
+[data-theme="light"] .badge.bg-danger.bg-opacity-25 {
+  color: #991B1B !important;
+  border-color: #DC2626 !important;
+}
+
+[data-theme="light"] .badge.bg-primary.bg-opacity-25 {
+  color: #1E40AF !important;
+  border-color: #2563EB !important;
+}
+
+/* Keep taskbar text bright over dark race-car header even in Light Mode */
+[data-theme="light"] .top-header .top-nav-link,
+[data-theme="light"] .top-header .text-light,
+[data-theme="light"] .top-header .small {
+  color: #FFFFFF !important;
+}
+
+[data-theme="light"] .top-header .top-nav-link:hover,
+[data-theme="light"] .top-header .top-nav-link.active {
+  color: #FDE047 !important;
+}
+
+[data-theme="light"] .top-header .dropdown-menu,
+[data-theme="light"] .top-header .dropdown-menu .text-light,
+[data-theme="light"] .top-header .dropdown-menu .small,
+[data-theme="light"] .top-header .dropdown-menu .text-muted {
+  color: #0F172A !important;
+}
+
+[data-theme="light"] .top-header .dropdown-menu .text-danger {
+  color: #B91C1C !important;
+}
+
+[data-theme="light"] .top-header .dropdown-menu .dropdown-item:hover {
+  color: #0F172A !important;
+}
