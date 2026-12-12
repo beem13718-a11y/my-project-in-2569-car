@@ -1240,3 +1240,18 @@ select.form-glass {
   background: transparent !important;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95) !important;
 }
+
+[data-theme="light"] .top-header #themeToggleBtn,
+[data-theme="light"] .top-header #themeToggleBtn #themeLabel {
+  color: #0F172A !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="light"] .top-header #themeToggleBtn {
+  background: #F1F5F9 !important;
+  border: 1px solid #94A3B8 !important;
+}
+
+[data-theme="light"] .top-header #themeToggleBtn:hover {
+  background: #E2E8F0 !important;
+}

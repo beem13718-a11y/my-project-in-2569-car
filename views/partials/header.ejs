@@ -123,15 +123,15 @@
           <% } %>
         </nav>
         
-        <div class="header-right d-flex align-items-center gap-2">
+        <div class="header-right d-flex align-items-center gap-3">
           
-          <button type="button" class="btn btn-glass-secondary py-1 px-2.5 d-flex align-items-center gap-1.5 shadow-sm" id="themeToggleBtn" title="สลับโหมดมืด / สว่าง (Dark / Light Theme)" style="border-radius: 8px; font-size: 0.82rem; height: 34px;">
+          <button type="button" class="btn btn-glass-secondary d-flex align-items-center shadow-sm" id="themeToggleBtn" title="สลับโหมดมืด / สว่าง (Dark / Light Theme)" style="border-radius: 8px; font-size: 0.82rem; height: 34px; gap: 6px; padding: 0 11px;">
             <i class="fa-solid fa-moon text-warning" id="themeIcon"></i>
             <span class="d-none d-sm-inline small" id="themeLabel">โหมดมืด</span>
           </button>
 
           
-          <div class="dropdown notifications-dropdown">
+          <div class="dropdown notifications-dropdown" style="margin-right: 4px;">
             <button class="notifications-trigger position-relative" id="notifBellBtn" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="ระบบแจ้งเตือน"><i class="fa-solid fa-bell"></i><span class="badge rounded-pill bg-danger position-absolute top-0 start-100 translate-middle d-none" id="notifCountBadge" style="font-size: 0.65rem; padding: 3px 6px;">0</span></button>
             <div class="dropdown-menu dropdown-menu-end p-0 shadow-lg" aria-labelledby="notifBellBtn" style="width: 330px; max-height: 430px; overflow-y: auto; background: #111827; border: 1px solid #334155; border-radius: 12px;">
               <div class="px-3 py-2 border-bottom border-secondary border-opacity-25 d-flex justify-content-between align-items-center"><span class="fw-bold small text-warning"><i class="fa-solid fa-bell me-1"></i>การแจ้งเตือนล่าสุด</span><a href="/notifications" class="small text-info text-decoration-none">ดูทั้งหมด</a></div>
