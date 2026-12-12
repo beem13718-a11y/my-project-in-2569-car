@@ -1,99 +1,201 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" width="100%" height="120" preserveAspectRatio="xMidYMid slice">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 130" width="100%" height="130" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <linearGradient id="bgTaskbar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#070c17"/>
-      <stop offset="45%" stop-color="#0c1526"/>
-      <stop offset="100%" stop-color="#090e1a"/>
+    <linearGradient id="asphaltBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06090f"/>
+      <stop offset="40%" stop-color="#0b1322"/>
+      <stop offset="100%" stop-color="#070b14"/>
     </linearGradient>
-    <linearGradient id="trackFade" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#475569" stop-opacity="0.72"/>
-      <stop offset="60%" stop-color="#334155" stop-opacity="0.38"/>
-      <stop offset="100%" stop-color="#1e293b" stop-opacity="0.0"/>
+    <linearGradient id="paintBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="18%" stop-color="#38bdf8"/>
+      <stop offset="52%" stop-color="#0284c7"/>
+      <stop offset="85%" stop-color="#0c4a6e"/>
+      <stop offset="100%" stop-color="#082f49"/>
     </linearGradient>
-    <linearGradient id="raceBody" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0284c7"/>
-      <stop offset="55%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#e0f2fe"/>
+    <linearGradient id="glassCanopy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.55"/>
+      <stop offset="35%" stop-color="#1e293b" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0.98"/>
     </linearGradient>
-    <linearGradient id="headBeam" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="45%" stop-color="#94a3b8"/>
+      <stop offset="55%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="boxRedMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="30%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.48"/>
+      <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
     </linearGradient>
-    <pattern id="tireTread" width="40" height="30" patternUnits="userSpaceOnUse">
-      <path d="M4,4 L15,10 L4,16" fill="none" stroke="url(#trackFade)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M22,4 L33,10 L22,16" fill="none" stroke="url(#trackFade)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      <line x1="0" y1="22" x2="40" y2="22" stroke="#38bdf8" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="9 7"/>
+    <linearGradient id="trackMask" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#64748b" stop-opacity="0.62"/>
+      <stop offset="55%" stop-color="#334155" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="realisticTread" width="38" height="28" patternUnits="userSpaceOnUse">
+      <path d="M2,4 L14,10 L2,16 M14,4 L26,10 L14,16 M26,4 L38,10 L26,16" fill="none" stroke="url(#trackMask)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M6,20 L34,20" stroke="#0f172a" stroke-opacity="0.55" stroke-width="2"/>
+      <path d="M0,25 L38,25" stroke="url(#trackMask)" stroke-width="2" stroke-dasharray="11 6"/>
     </pattern>
   </defs>
 
-  <rect width="1440" height="120" fill="url(#bgTaskbar)"/>
+  <!-- Dark Workshop Asphalt Backdrop -->
+  <rect width="1440" height="130" fill="url(#asphaltBg)"/>
+  <ellipse cx="145" cy="96" rx="185" ry="26" fill="url(#floorGlow)"/>
 
-  <!-- Sweeping tire tracks across the whole taskbar behind menus -->
-  <g transform="translate(215, 52) rotate(-1.2)">
-    <rect x="0" y="0" width="1240" height="30" rx="4" fill="url(#tireTread)"/>
+  <!-- Realistic Parallel Tire Tracks Sweeping Across Taskbar -->
+  <g transform="translate(232, 62) rotate(-1.1)">
+    <rect x="0" y="0" width="1220" height="28" fill="url(#realisticTread)"/>
+    <rect x="0" y="2" width="1200" height="2" fill="#020617" fill-opacity="0.6"/>
+    <rect x="0" y="24" width="1200" height="2" fill="#020617" fill-opacity="0.6"/>
   </g>
-  <g transform="translate(230, 84) rotate(-1.2)" opacity="0.55">
-    <rect x="0" y="0" width="1180" height="22" rx="4" fill="url(#tireTread)"/>
-  </g>
-
-  <!-- Subtle speed streak lines -->
-  <line x1="250" y1="30" x2="760" y2="24" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="22 14"/>
-  <line x1="290" y1="42" x2="640" y2="38" stroke="#10b981" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="14 12"/>
-
-  <!-- Headlight beam from the racing car -->
-  <polygon points="244,68 410,44 410,96 244,78" fill="url(#headBeam)"/>
-
-  <!-- Sleek Racing Car (Left side of taskbar background) -->
-  <g transform="translate(24, 34)">
-    <!-- Ground shadow -->
-    <ellipse cx="116" cy="59" rx="112" ry="6" fill="#020617" fill-opacity="0.85"/>
-    <!-- Rear wing spoiler -->
-    <path d="M12,24 L26,24 L22,38 L14,38 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-    <path d="M2,18 L34,21 L32,26 L2,24 Z" fill="#10b981"/>
-    <!-- Low aerodynamic race body -->
-    <path d="M14,48 L22,36 L58,31 L92,16 L142,16 L178,31 L216,38 L224,48 L220,56 L18,56 Z" fill="url(#raceBody)" stroke="#0f172a" stroke-width="1.5"/>
-    <!-- Carbon side skirt & racing stripe -->
-    <path d="M20,50 L218,50 L216,56 L22,56 Z" fill="#0f172a"/>
-    <path d="M68,36 L172,36 L182,42 L58,42 Z" fill="#10b981" fill-opacity="0.9"/>
-    <!-- Cockpit canopy glass -->
-    <path d="M74,31 L96,20 L138,20 L166,31 Z" fill="#0b1120" stroke="#93c5fd" stroke-width="1"/>
-    <line x1="120" y1="20" x2="124" y2="31" stroke="#334155" stroke-width="2"/>
-    <!-- Front splitter & LED headlight -->
-    <path d="M206,52 L228,54 L226,57 L204,56 Z" fill="#38bdf8"/>
-    <path d="M208,40 L221,42 L218,46 L206,44 Z" fill="#fef08a"/>
-    <!-- Rear wheel -->
-    <circle cx="62" cy="54" r="15" fill="#090d16" stroke="#475569" stroke-width="3"/>
-    <circle cx="62" cy="54" r="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-    <circle cx="62" cy="54" r="2.5" fill="#10b981"/>
-    <!-- Front wheel -->
-    <circle cx="176" cy="54" r="15" fill="#090d16" stroke="#475569" stroke-width="3"/>
-    <circle cx="176" cy="54" r="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-    <circle cx="176" cy="54" r="2.5" fill="#10b981"/>
+  <g transform="translate(248, 92) rotate(-1.1)" opacity="0.52">
+    <rect x="0" y="0" width="1160" height="24" fill="url(#realisticTread)"/>
   </g>
 
-  <!-- Mechanic Toolbox near the racing car -->
-  <g transform="translate(274, 48) scale(0.68)">
-    <!-- Wrench peeking out -->
-    <g transform="translate(86, -8) rotate(22)">
-      <rect x="0" y="6" width="9" height="32" rx="3" fill="#94a3b8"/>
-      <circle cx="4.5" cy="6" r="8" fill="#cbd5e1"/>
-      <rect x="2" y="-2" width="5" height="8" fill="#0c1526"/>
+  <!-- Ambient Headlight Cone -->
+  <polygon points="274,72 480,46 480,104 274,84" fill="url(#beam)"/>
+
+  <!-- Realistic Sculpted Racing Car (GT Coupe) -->
+  <g transform="translate(18, 22)">
+    <!-- Soft Ground Contact Shadow -->
+    <ellipse cx="136" cy="79" rx="130" ry="7.5" fill="#020617" fill-opacity="0.92"/>
+    <ellipse cx="136" cy="76" rx="112" ry="4" fill="#000000" fill-opacity="0.9"/>
+
+    <!-- GT Rear Wing & Carbon Endplate -->
+    <path d="M18,32 L34,32 L30,52 L20,52 Z" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <path d="M4,24 L42,29 L40,34 L6,30 Z" fill="#10b981" stroke="#064e3b" stroke-width="1"/>
+    <path d="M2,22 L10,23 L10,36 L4,35 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+
+    <!-- Rear Diffuser & Twin Exhaust Tips -->
+    <path d="M14,68 L42,68 L44,76 L16,74 Z" fill="#0f172a"/>
+    <ellipse cx="17" cy="71" rx="3" ry="2.2" fill="#475569" stroke="#cbd5e1" stroke-width="0.8"/>
+
+    <!-- Main Sculpted Aerodynamic Bodywork -->
+    <path d="M16,66 C16,58 22,50 32,48 L64,44 C82,30 108,21 142,21 C166,21 182,29 198,42 C226,45 248,50 258,58 C262,62 262,70 256,74 L22,74 C17,74 16,71 16,66 Z" fill="url(#paintBody)" stroke="#0f172a" stroke-width="1.5"/>
+
+    <!-- Metallic Highlight Reflection along body shoulder -->
+    <path d="M36,49 L80,45 C106,39 148,38 194,45 L246,55" fill="none" stroke="#f0f9ff" stroke-opacity="0.72" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Sculpted Side Intake & Door Seam -->
+    <path d="M98,46 L112,68 L178,68 L184,48" fill="none" stroke="#082f49" stroke-opacity="0.75" stroke-width="1.4"/>
+    <path d="M94,50 L114,50 L108,65 L86,65 Z" fill="#0f172a"/>
+    <line x1="90" y1="56" x2="110" y2="56" stroke="#334155" stroke-width="1.2"/>
+    <path d="M138,50 L152,50" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Carbon Fiber Side Skirt & Emerald Racing Stripe -->
+    <path d="M22,68 L254,68 L252,75 L24,75 Z" fill="#090d16"/>
+    <path d="M32,63 L242,63 L236,66 L28,66 Z" fill="#10b981"/>
+
+    <!-- Tinted Glass Canopy + Pillars + Reflection -->
+    <path d="M72,44 C88,31 112,24 140,24 C162,24 176,31 190,44 Z" fill="url(#glassCanopy)" stroke="#cbd5e1" stroke-opacity="0.45" stroke-width="1"/>
+    <path d="M118,24 L126,44" stroke="#0f172a" stroke-width="3.2"/>
+    <path d="M84,38 L108,28 L120,28 L98,40 Z" fill="#e0f2fe" fill-opacity="0.22"/>
+    <!-- Side Mirror -->
+    <path d="M174,40 L185,38 L187,43 L175,44 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="0.9"/>
+
+    <!-- Front Carbon Splitter & Intercooler Grille -->
+    <path d="M242,72 L265,73 L263,76 L240,75 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+    <path d="M246,60 L258,62 L256,67 L244,66 Z" fill="#090d16"/>
+    <!-- Sharp LED Headlight Cluster -->
+    <path d="M226,50 L251,55 L248,59 L224,55 Z" fill="#fef08a" stroke="#ffffff" stroke-width="0.8"/>
+    <!-- Taillight Glow -->
+    <path d="M17,50 L26,50 L25,57 L16,56 Z" fill="#ef4444"/>
+
+    <!-- Rear Multi-Spoke Performance Wheel -->
+    <g transform="translate(68, 72)">
+      <circle r="19" fill="#090d16" stroke="#1e293b" stroke-width="3"/>
+      <circle r="15.5" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="4 3"/>
+      <circle r="12.5" fill="#0f172a" stroke="url(#chrome)" stroke-width="2"/>
+      <circle r="9.5" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+      <path d="M4,-8 A9,9 0 0,1 9,2 L6,1.5 A6,6 0 0,0 2.5,-5.5 Z" fill="#10b981"/>
+      <g stroke="url(#chrome)" stroke-width="1.8" stroke-linecap="round">
+        <line x1="0" y1="0" x2="0" y2="-11"/>
+        <line x1="0" y1="0" x2="9.5" y2="-5.5"/>
+        <line x1="0" y1="0" x2="9.5" y2="5.5"/>
+        <line x1="0" y1="0" x2="0" y2="11"/>
+        <line x1="0" y1="0" x2="-9.5" y2="5.5"/>
+        <line x1="0" y1="0" x2="-9.5" y2="-5.5"/>
+      </g>
+      <circle r="3" fill="#0b1120" stroke="#38bdf8" stroke-width="1"/>
     </g>
-    <!-- Screwdriver peeking out -->
-    <g transform="translate(22, -4) rotate(-18)">
-      <rect x="3" y="14" width="4" height="22" fill="#cbd5e1"/>
-      <rect x="0" y="0" width="10" height="17" rx="4" fill="#10b981"/>
+
+    <!-- Front Multi-Spoke Performance Wheel -->
+    <g transform="translate(206, 72)">
+      <circle r="19" fill="#090d16" stroke="#1e293b" stroke-width="3"/>
+      <circle r="15.5" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="4 3"/>
+      <circle r="12.5" fill="#0f172a" stroke="url(#chrome)" stroke-width="2"/>
+      <circle r="9.5" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+      <path d="M4,-8 A9,9 0 0,1 9,2 L6,1.5 A6,6 0 0,0 2.5,-5.5 Z" fill="#10b981"/>
+      <g stroke="url(#chrome)" stroke-width="1.8" stroke-linecap="round">
+        <line x1="0" y1="0" x2="0" y2="-11"/>
+        <line x1="0" y1="0" x2="9.5" y2="-5.5"/>
+        <line x1="0" y1="0" x2="9.5" y2="5.5"/>
+        <line x1="0" y1="0" x2="0" y2="11"/>
+        <line x1="0" y1="0" x2="-9.5" y2="5.5"/>
+        <line x1="0" y1="0" x2="-9.5" y2="-5.5"/>
+      </g>
+      <circle r="3" fill="#0b1120" stroke="#38bdf8" stroke-width="1"/>
     </g>
-    <!-- Handle -->
-    <path d="M40,22 L40,12 C40,8 44,6 48,6 L80,6 C84,6 88,8 88,12 L88,22" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
-    <!-- Lower box body -->
-    <rect x="6" y="42" width="116" height="46" rx="6" fill="#1e293b" stroke="#475569" stroke-width="2.5"/>
-    <!-- Lid -->
-    <rect x="4" y="22" width="120" height="24" rx="6" fill="#263348" stroke="#38bdf8" stroke-width="2"/>
-    <!-- Latches -->
-    <rect x="26" y="38" width="12" height="12" rx="2" fill="#10b981"/>
-    <rect x="90" y="38" width="12" height="12" rx="2" fill="#10b981"/>
-    <rect x="46" y="29" width="36" height="9" rx="2" fill="#0b1120"/>
-    <text x="64" y="36" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="6.5" font-weight="bold">TOOLS</text>
+  </g>
+
+  <!-- Realistic Mechanic Rolling Tool Chest & Steel Tools -->
+  <g transform="translate(298, 40) scale(0.76)">
+    <!-- Soft Ground Shadow -->
+    <ellipse cx="64" cy="96" rx="68" ry="6" fill="#020617" fill-opacity="0.88"/>
+
+    <!-- Chrome Combination Wrench leaning beside chest -->
+    <g transform="translate(106, -12) rotate(24)">
+      <rect x="2" y="10" width="8" height="44" rx="2" fill="url(#chrome)" stroke="#334155" stroke-width="0.8"/>
+      <path d="M6,10 m-9,-4 a9,9 0 1,1 18,0 a9,9 0 0,1 -6,8.5 l0,-6 l-6,0 l0,6 a9,9 0 0,1 -6,-8.5 z" fill="url(#chrome)" stroke="#334155" stroke-width="0.8"/>
+      <circle cx="6" cy="56" r="7" fill="url(#chrome)" stroke="#334155" stroke-width="0.8"/>
+      <circle cx="6" cy="56" r="3.5" fill="#0b1322"/>
+    </g>
+
+    <!-- Precision Screwdriver -->
+    <g transform="translate(16, -8) rotate(-20)">
+      <rect x="4" y="20" width="3" height="28" fill="url(#chrome)"/>
+      <path d="M0,4 C0,1 2,0 5.5,0 C9,0 11,1 11,4 L10,20 L1,20 Z" fill="#10b981" stroke="#064e3b" stroke-width="1"/>
+      <line x1="3.5" y1="3" x2="3.5" y2="17" stroke="#064e3b" stroke-width="1.2"/>
+      <line x1="7.5" y1="3" x2="7.5" y2="17" stroke="#064e3b" stroke-width="1.2"/>
+    </g>
+
+    <!-- Socket Ratchet -->
+    <g transform="translate(52, -6) rotate(8)">
+      <rect x="0" y="10" width="6" height="24" rx="2" fill="url(#chrome)"/>
+      <circle cx="3" cy="8" r="7" fill="#475569" stroke="#cbd5e1" stroke-width="1"/>
+      <circle cx="3" cy="8" r="2.8" fill="#0f172a"/>
+    </g>
+
+    <!-- Chrome Carry Handle -->
+    <path d="M38,24 L38,14 C38,10 42,8 46,8 L82,8 C86,8 90,10 90,14 L90,24" fill="none" stroke="url(#chrome)" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- Steel Chest Body -->
+    <rect x="8" y="24" width="112" height="68" rx="5" fill="url(#boxRedMetal)" stroke="#475569" stroke-width="2"/>
+    <!-- Highlight Top Lip -->
+    <rect x="6" y="22" width="116" height="16" rx="4" fill="#334155" stroke="#38bdf8" stroke-width="1.5"/>
+    <!-- 3 Metallic Drawers with Chrome Pulls -->
+    <rect x="14" y="43" width="100" height="13" rx="2" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <rect x="24" y="47" width="80" height="4" rx="2" fill="url(#chrome)"/>
+    <rect x="14" y="59" width="100" height="13" rx="2" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <rect x="24" y="63" width="80" height="4" rx="2" fill="url(#chrome)"/>
+    <rect x="14" y="75" width="100" height="13" rx="2" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <rect x="24" y="79" width="80" height="4" rx="2" fill="url(#chrome)"/>
+    <!-- Heavy-duty Emerald Latches -->
+    <rect x="24" y="34" width="11" height="10" rx="2" fill="#10b981" stroke="#064e3b" stroke-width="1"/>
+    <rect x="93" y="34" width="11" height="10" rx="2" fill="#10b981" stroke="#064e3b" stroke-width="1"/>
+    <!-- Brand Plate -->
+    <rect x="46" y="26" width="36" height="8" rx="2" fill="#020617"/>
+    <text x="64" y="32.5" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="6" font-weight="bold">PRO TOOLS</text>
   </g>
 </svg>
