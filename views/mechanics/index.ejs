@@ -149,10 +149,17 @@
                     </span>
                   <% } %>
                 </div>
-                <div class="text-xs text-muted mt-1 d-flex justify-content-center gap-2">
+                <div class="text-xs text-muted mt-1 d-flex justify-content-center gap-2 flex-wrap">
                   <span>ทำงาน: <strong><%= mechanic.work_days || 0 %></strong> วัน</span>
-                  <span class="text-info fw-bold">• OT: <strong><%= mechanic.totalOtHours || 0 %></strong> ชม.</span>
+                  <span class="text-info fw-bold">• OT อนุมัติ: <strong><%= mechanic.totalOtHours || 0 %></strong> ชม.</span>
                 </div>
+                <% if (mechanic.pendingOtCount > 0) { %>
+                  <div class="mt-1">
+                    <span class="badge bg-warning text-dark fw-bold">
+                      <i class="fa-solid fa-hourglass-half me-1"></i>OT รออนุมัติ <%= mechanic.pendingOtCount %> วัน (<%= mechanic.pendingOtHours %> ชม.)
+                    </span>
+                  </div>
+                <% } %>
               </td>
 
               <td class="text-center">
@@ -187,7 +194,8 @@
                           data-ot-wage="<%= mechanic.otWage || 0 %>"
                           data-amount="<%= mechanic.estimatedWage || 0 %>"
                           data-month="<%= selectedMonth %>"
-                          title="บันทึกจ่ายเงินค่าจ้าง & OT">
+                          data-ot-logs="<%= encodeURIComponent(JSON.stringify(mechanic.otLogs || [])) %>"
+                          title="บันทึกจ่ายเงินค่าจ้าง & ตรวจสอบอนุมัติ OT">
                     <i class="fa-solid fa-money-bill-wave"></i> จ่ายเงิน
                   </button>
 
@@ -363,7 +371,7 @@
 </div>
 
 <div class="modal fade" id="paySalaryModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content text-light glass-card" style="background: rgba(20, 25, 40, 0.95); border: 1px solid rgba(0, 230, 118, 0.3); border-radius: 16px;">
       <div class="modal-header border-secondary border-opacity-25">
         <h5 class="modal-title"><i class="fa-solid fa-money-bill-wave text-success me-2"></i>บันทึกจ่ายเงินค่าจ้าง & ค่าล่วงเวลา (OT)</h5>
@@ -405,6 +413,29 @@
                 <input type="number" step="0.01" class="form-control form-glass text-info font-monospace fw-bold" id="payOtAmount" readonly>
               </div>
             </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small fw-bold text-warning">
+              <i class="fa-solid fa-clipboard-check me-1"></i>หลักฐานเวลาสแกนออก & อนุมัติ OT จากงานจริง (ประจำเดือน <span id="payOtLogMonth">-</span>)
+            </label>
+            <div class="table-responsive rounded border border-secondary border-opacity-25" style="max-height: 210px; overflow-y: auto; background: rgba(10, 14, 24, 0.7);">
+              <table class="table table-sm table-dark table-hover align-middle mb-0" style="font-size: 0.82rem;">
+                <thead class="sticky-top" style="background: #141928;">
+                  <tr>
+                    <th style="width: 15%;">วันที่</th>
+                    <th style="width: 17%;">เข้า → ออกจริง</th>
+                    <th>สรุปงานที่ทำ / งานค้าง</th>
+                    <th class="text-center" style="width: 12%;">ชม. OT</th>
+                    <th class="text-center" style="width: 24%;">สถานะ / อนุมัติ</th>
+                  </tr>
+                </thead>
+                <tbody id="payOtLogsTbody">
+                  <tr><td colspan="5" class="text-center text-muted py-3">ไม่มีประวัติลงเวลาออกงานหรือคำขอ OT ในเดือนนี้</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-xs text-muted mt-1">กด <strong>อนุมัติ</strong> หลังตรวจสอบเทียบกับรถจริงที่ช่างทำแล้ว ระบบจะรวมเฉพาะ OT ที่อนุมัติเข้าในช่องชั่วโมง OT อัตโนมัติ</div>
           </div>
 
           <div class="mb-3">
@@ -540,12 +571,92 @@
       payOtHoursInput.addEventListener('input', recalcPayAmount);
     }
 
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, function(ch) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+      });
+    }
+
+    function renderOtLogsTable(logs) {
+      const tbody = document.getElementById('payOtLogsTbody');
+      if (!tbody) return;
+      if (!logs || logs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-3">ไม่มีประวัติลงเวลาออกงานหรือคำขอ OT ในเดือนนี้</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = logs.map(log => {
+        let statusBadge = '<span class="badge bg-secondary">ปกติ</span>';
+        if (log.ot_status === 'pending') statusBadge = '<span class="badge bg-warning text-dark">รออนุมัติ</span>';
+        else if (log.ot_status === 'approved') statusBadge = '<span class="badge bg-success">อนุมัติแล้ว</span>';
+        else if (log.ot_status === 'rejected') statusBadge = '<span class="badge bg-danger">ไม่อนุมัติ</span>';
+
+        const noteText = log.ot_note ? escapeHtml(log.ot_note) : '<span class="text-muted">-</span>';
+        return `
+          <tr data-att-id="${log.id}">
+            <td class="font-monospace">${escapeHtml(log.work_date)}</td>
+            <td class="font-monospace">${escapeHtml(log.clock_in)} → <strong class="text-info">${escapeHtml(log.clock_out)}</strong></td>
+            <td>${noteText}</td>
+            <td class="text-center">
+              <input type="number" step="0.5" min="0" class="form-control form-control-sm form-glass text-light text-center font-monospace ot-row-hours" value="${log.ot_hours || 0}" style="width: 68px; margin: 0 auto;">
+            </td>
+            <td class="text-center">
+              <div class="mb-1 ot-row-badge">${statusBadge}</div>
+              <div class="btn-group btn-group-sm" role="group">
+                <button type="button" class="btn btn-outline-success py-0 px-2 btn-ot-approve" data-att-id="${log.id}" title="อนุมัติ OT">
+                  <i class="fa-solid fa-check"></i> อนุมัติ
+                </button>
+                <button type="button" class="btn btn-outline-danger py-0 px-2 btn-ot-reject" data-att-id="${log.id}" title="ไม่อนุมัติ OT">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('.btn-ot-approve, .btn-ot-reject').forEach(actionBtn => {
+        actionBtn.addEventListener('click', function() {
+          const attId = this.dataset.attId;
+          const decision = this.classList.contains('btn-ot-approve') ? 'approved' : 'rejected';
+          const row = tbody.querySelector(`tr[data-att-id="${attId}"]`);
+          const hoursInput = row.querySelector('.ot-row-hours');
+          const hoursVal = parseFloat(hoursInput.value) || 0;
+
+          fetch('/mechanics/ot-decision/' + attId, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ decision: decision, ot_hours: hoursVal })
+          })
+          .then(res => res.json())
+          .then(data => {
+            if (!data.success) {
+              alert('⚠️ ' + data.message);
+              return;
+            }
+            const badgeWrap = row.querySelector('.ot-row-badge');
+            if (decision === 'approved') {
+              badgeWrap.innerHTML = '<span class="badge bg-success">อนุมัติแล้ว</span>';
+              hoursInput.value = data.otHours;
+            } else {
+              badgeWrap.innerHTML = '<span class="badge bg-danger">ไม่อนุมัติ</span>';
+              hoursInput.value = 0;
+            }
+            document.getElementById('payOtHours').value = data.approvedOtHours;
+            recalcPayAmount();
+          })
+          .catch(() => alert('เกิดข้อผิดพลาดในการเชื่อมต่อ'));
+        });
+      });
+    }
+
     document.querySelectorAll('.pay-salary-btn').forEach(btn => {
       btn.addEventListener('click', function() {
         document.getElementById('payMechanicId').value = this.dataset.id;
         document.getElementById('payMechanicName').textContent = this.dataset.fullname;
         document.getElementById('payMonthVal').value = this.dataset.month;
         document.getElementById('payMonthText').textContent = this.dataset.month;
+        document.getElementById('payOtLogMonth').textContent = this.dataset.month;
 
         const base = parseFloat(this.dataset.baseWage) || 0;
         const otHours = parseFloat(this.dataset.otHours) || 0;
@@ -558,6 +669,12 @@
         document.getElementById('payOtHours').value = otHours;
         document.getElementById('payOtAmount').value = otWage.toFixed(2);
         document.getElementById('payAmount').value = amount;
+
+        let otLogs = [];
+        try {
+          otLogs = JSON.parse(decodeURIComponent(this.dataset.otLogs || '[]'));
+        } catch (e) { otLogs = []; }
+        renderOtLogsTable(otLogs);
 
         payModal.show();
       });

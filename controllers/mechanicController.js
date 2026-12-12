@@ -15,7 +15,9 @@ const getAllMechanics = async (req, res) => {
         COUNT(CASE WHEN a.status LIKE 'leave%' THEN 1 END) AS leave_days,
         COUNT(CASE WHEN a.status = 'absent' THEN 1 END) AS absent_days,
         COUNT(CASE WHEN a.status IN ('present', 'late') THEN 1 END) AS work_days,
-        COALESCE(SUM(a.ot_hours), 0) AS total_ot_hours
+        COALESCE(SUM(CASE WHEN a.ot_status = 'approved' OR ((a.ot_status IS NULL OR a.ot_status = 'none') AND a.ot_hours > 0) THEN a.ot_hours ELSE 0 END), 0) AS total_ot_hours,
+        COUNT(CASE WHEN a.ot_status = 'pending' THEN 1 END) AS pending_ot_count,
+        COALESCE(SUM(CASE WHEN a.ot_status = 'pending' THEN a.ot_hours ELSE 0 END), 0) AS pending_ot_hours
       FROM users u
       LEFT JOIN attendances a ON u.id = a.user_id AND DATE_FORMAT(a.work_date, '%Y-%m') = ?
       WHERE u.role != 'owner'
@@ -42,6 +44,30 @@ const getAllMechanics = async (req, res) => {
 
     const [rows] = await db.query(sql, params);
 
+    const [otRows] = await db.query(`
+      SELECT id, user_id, work_date, clock_in, clock_out, ot_hours, ot_status, ot_note, notes
+      FROM attendances
+      WHERE DATE_FORMAT(work_date, '%Y-%m') = ?
+        AND (ot_hours > 0 OR ot_status IN ('pending', 'approved', 'rejected') OR clock_out IS NOT NULL)
+      ORDER BY work_date DESC
+    `, [selectedMonth]);
+
+    const otLogsByUser = {};
+    otRows.forEach(r => {
+      if (!otLogsByUser[r.user_id]) otLogsByUser[r.user_id] = [];
+      const inTime = r.clock_in ? String(r.clock_in).slice(11, 16) : '-';
+      const outTime = r.clock_out ? String(r.clock_out).slice(11, 16) : '-';
+      otLogsByUser[r.user_id].push({
+        id: r.id,
+        work_date: r.work_date instanceof Date ? r.work_date.toISOString().split('T')[0] : String(r.work_date).slice(0, 10),
+        clock_in: inTime,
+        clock_out: outTime,
+        ot_hours: parseFloat(r.ot_hours || 0),
+        ot_status: r.ot_status || (parseFloat(r.ot_hours || 0) > 0 ? 'approved' : 'none'),
+        ot_note: r.ot_note || r.notes || ''
+      });
+    });
+
     const mechanicsWithWages = rows.map(m => {
       let baseWage = 0;
       const rate = parseFloat(m.salary_rate || 0);
@@ -49,6 +75,8 @@ const getAllMechanics = async (req, res) => {
       const workedDays = parseInt(m.work_days || 0);
       const absentDays = parseInt(m.absent_days || 0);
       const totalOtHours = parseFloat(m.total_ot_hours || 0);
+      const pendingOtCount = parseInt(m.pending_ot_count || 0);
+      const pendingOtHours = parseFloat(m.pending_ot_hours || 0);
 
       if (m.salary_type === 'daily') {
         baseWage = workedDays * rate;
@@ -65,6 +93,9 @@ const getAllMechanics = async (req, res) => {
         ...m,
         baseWage: Math.round(baseWage),
         totalOtHours: parseFloat(totalOtHours.toFixed(2)),
+        pendingOtCount: pendingOtCount,
+        pendingOtHours: parseFloat(pendingOtHours.toFixed(2)),
+        otLogs: otLogsByUser[m.id] || [],
         otWage: Math.round(otWage),
         estimatedWage: totalWage
       };
@@ -212,10 +243,56 @@ const deleteMechanic = async (req, res) => {
   }
 };
 
+const approveOtDecision = async (req, res) => {
+  const { attendanceId } = req.params;
+  const { decision, ot_hours } = req.body;
+
+  if (!['approved', 'rejected'].includes(decision)) {
+    return res.status(400).json({ success: false, message: 'กรุณาระบุการตัดสินใจที่ถูกต้อง (approved / rejected)' });
+  }
+
+  try {
+    const [[att]] = await db.query('SELECT * FROM attendances WHERE id = ?', [attendanceId]);
+    if (!att) {
+      return res.status(404).json({ success: false, message: 'ไม่พบข้อมูลการลงเวลาที่ระบุ' });
+    }
+
+    const finalHours = decision === 'rejected' ? 0 : Math.max(0, parseFloat(ot_hours !== undefined ? ot_hours : att.ot_hours) || 0);
+    await db.query(
+      'UPDATE attendances SET ot_status = ?, ot_hours = ?, ot_approved_at = NOW() WHERE id = ?',
+      [decision, finalHours, attendanceId]
+    );
+
+    const monthStr = (att.work_date instanceof Date ? att.work_date.toISOString().split('T')[0] : String(att.work_date)).slice(0, 7);
+    const [[sumRow]] = await db.query(`
+      SELECT
+        COALESCE(SUM(CASE WHEN ot_status = 'approved' OR ((ot_status IS NULL OR ot_status = 'none') AND ot_hours > 0) THEN ot_hours ELSE 0 END), 0) AS approved_ot_hours,
+        COUNT(CASE WHEN ot_status = 'pending' THEN 1 END) AS pending_ot_count
+      FROM attendances
+      WHERE user_id = ? AND DATE_FORMAT(work_date, '%Y-%m') = ?
+    `, [att.user_id, monthStr]);
+
+    res.json({
+      success: true,
+      decision: decision,
+      otHours: finalHours,
+      approvedOtHours: parseFloat(sumRow.approved_ot_hours || 0),
+      pendingOtCount: parseInt(sumRow.pending_ot_count || 0),
+      message: decision === 'approved'
+        ? `อนุมัติ OT จำนวน ${finalHours} ชม. เรียบร้อยแล้ว`
+        : 'บันทึกไม่อนุมัติ OT รายการนี้เรียบร้อยแล้ว'
+    });
+  } catch (err) {
+    console.error('OT Decision Error:', err);
+    res.status(500).json({ success: false, message: 'เกิดข้อผิดพลาดในการบันทึกผลการอนุมัติ OT: ' + err.message });
+  }
+};
+
 module.exports = {
   getAllMechanics,
   addMechanic,
   editMechanic,
   paySalary,
-  deleteMechanic
+  deleteMechanic,
+  approveOtDecision
 };

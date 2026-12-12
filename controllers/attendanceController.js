@@ -26,6 +26,18 @@ const isValidRollingToken = (token) => {
   return token === current || token === prev;
 };
 
+const calculateSuggestedOtHours = (timeStr) => {
+  if (!timeStr) return 0;
+  const parts = timeStr.split(':');
+  const h = parseInt(parts[0], 10) || 0;
+  const m = parseInt(parts[1], 10) || 0;
+  const totalMinutes = (h * 60) + m;
+  const closingMinutes = 18 * 60;
+  if (totalMinutes <= closingMinutes + 15) return 0;
+  const diffHours = (totalMinutes - closingMinutes) / 60;
+  return Math.max(0.5, Math.floor(diffHours * 2) / 2);
+};
+
 const getAttendancePage = async (req, res) => {
   const selectedDate = req.query.date ? req.query.date : formatDate();
   const isOwner = req.session.user.role === 'owner';
@@ -232,19 +244,31 @@ const clockOut = async (req, res) => {
       return res.status(400).json({ success: false, message: 'ยังไม่พบเวลาเข้างานของวันนี้' });
     }
 
-    await db.query('UPDATE attendances SET clock_out = ? WHERE id = ?', [nowFull, existing.id]);
+    const suggestedOt = calculateSuggestedOtHours(timeStr);
+    const otNote = (req.body.ot_note || req.body.notes || '').trim() || null;
+    const otStatus = suggestedOt > 0 ? 'pending' : (existing.ot_status || 'none');
+
+    await db.query(
+      'UPDATE attendances SET clock_out = ?, ot_hours = ?, ot_status = ?, ot_note = ? WHERE id = ?',
+      [nowFull, suggestedOt > 0 ? suggestedOt : (existing.ot_hours || 0), otStatus, otNote || existing.ot_note, existing.id]
+    );
 
     const [[staff]] = await db.query('SELECT fullname FROM users WHERE id = ?', [userId]);
 
+    const otInfo = suggestedOt > 0 ? `\n• OT รออนุมัติ: ${suggestedOt} ชม.${otNote ? `\n• งานค้าง: ${otNote}` : ''}` : '';
     const lineMsg = {
       type: 'text',
-      text: `🏁 [ลงเวลาออกงาน - BT Auto]\n• ลูกจ้าง: คุณ ${staff.fullname}\n• เวลาออกงาน: ${timeStr.slice(0, 5)} น.\n• วันที่: ${today}`
+      text: `🏁 [ลงเวลาออกงาน - BT Auto]\n• ลูกจ้าง: คุณ ${staff.fullname}\n• เวลาออกงาน: ${timeStr.slice(0, 5)} น.${otInfo}\n• วันที่: ${today}`
     };
     notificationService.sendToAdmin([lineMsg]).catch(() => {});
 
     res.json({
       success: true,
-      message: `บันทึกเวลาออกงานของ ${staff.fullname} (${timeStr.slice(0, 5)} น.) สำเร็จ!`
+      otHours: suggestedOt,
+      otStatus: otStatus,
+      message: suggestedOt > 0
+        ? `บันทึกเวลาออกงานของ ${staff.fullname} (${timeStr.slice(0, 5)} น.) สำเร็จ! ส่งคำขอ OT ${suggestedOt} ชม. รอเจ้าของอู่อนุมัติ`
+        : `บันทึกเวลาออกงานของ ${staff.fullname} (${timeStr.slice(0, 5)} น.) สำเร็จ!`
     });
   } catch (err) {
     console.error('Clock-Out Error:', err);
@@ -414,7 +438,7 @@ const getScanPage = async (req, res) => {
       ORDER BY fullname ASC
     `);
 
-    const [attendances] = await db.query('SELECT user_id, clock_in, clock_out, status FROM attendances WHERE work_date = ?', [today]);
+    const [attendances] = await db.query('SELECT user_id, clock_in, clock_out, status, ot_hours, ot_status, ot_note FROM attendances WHERE work_date = ?', [today]);
     const attMap = {};
     attendances.forEach(a => { attMap[a.user_id] = a; });
 
@@ -457,11 +481,62 @@ const processScanCheckIn = async (req, res) => {
 
   try {
     const [[existing]] = await db.query('SELECT * FROM attendances WHERE user_id = ? AND work_date = ?', [user_id, today]);
+    const [[staff]] = await db.query('SELECT fullname, role FROM users WHERE id = ?', [user_id]);
+    const thaiFormattedDate = new Date().toLocaleDateString('th-TH', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
 
-    if (existing && existing.clock_in) {
+    if (existing && existing.clock_in && !existing.clock_out) {
+      const otNote = (req.body.ot_note || notes || '').trim() || null;
+      const suggestedOt = calculateSuggestedOtHours(timeStr);
+      const otStatus = suggestedOt > 0 ? 'pending' : 'none';
+
+      await db.query(
+        'UPDATE attendances SET clock_out = ?, ot_hours = ?, ot_status = ?, ot_note = ? WHERE id = ?',
+        [nowFull, suggestedOt, otStatus, otNote, existing.id]
+      );
+
+      const otLineText = suggestedOt > 0
+        ? `\n• OT รออนุมัติ: ${suggestedOt} ชม.${otNote ? `\n• งานที่ทำ/งานค้าง: ${otNote}` : ''}`
+        : '';
+      const lineMsg = {
+        type: 'text',
+        text: `🏁 [สแกน QR ออกงาน - BT Auto]\n• ช่าง: คุณ ${staff.fullname}\n• เวลาออกงาน: ${timeStr.slice(0, 5)} น.${otLineText}\n• วันที่: ${today}`
+      };
+      notificationService.sendToAdmin([lineMsg]).catch(() => {});
+
+      const startOfMonth = today.slice(0, 7) + '-01';
+      const [[monthStats]] = await db.query(`
+        SELECT COUNT(*) as total_days
+        FROM attendances
+        WHERE user_id = ? AND work_date >= ? AND (status = 'present' OR status = 'late')
+      `, [user_id, startOfMonth]);
+
+      return res.json({
+        success: true,
+        action: 'clock_out',
+        message: suggestedOt > 0
+          ? `บันทึกเวลาออกงานสำเร็จ! (${timeStr.slice(0, 5)} น.) ส่งคำขอ OT ${suggestedOt} ชม. รอเจ้าของอู่อนุมัติแล้ว`
+          : `บันทึกเวลาออกงานของ "${staff.fullname}" เวลา ${timeStr.slice(0, 5)} น. สำเร็จ`,
+        staffName: staff.fullname,
+        clockInTime: timeStr.slice(0, 5),
+        workDate: today,
+        thaiFormattedDate: thaiFormattedDate,
+        totalDaysThisMonth: monthStats.total_days || 1,
+        status: existing.status,
+        otHours: suggestedOt,
+        otStatus: otStatus,
+        otNote: otNote
+      });
+    }
+
+    if (existing && existing.clock_in && existing.clock_out) {
       return res.status(400).json({
         success: false,
-        message: `คุณได้ลงเวลาเข้างานของวันนี้ไปแล้วเมื่อเวลา ${new Date(existing.clock_in).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })} น.`
+        message: 'คุณได้ลงเวลาเข้าและออกงานของวันนี้ครบเรียบร้อยแล้ว'
       });
     }
 
@@ -478,8 +553,6 @@ const processScanCheckIn = async (req, res) => {
       `, [user_id, today, nowFull, status, notes || null]);
     }
 
-    const [[staff]] = await db.query('SELECT fullname, role FROM users WHERE id = ?', [user_id]);
-
     const lateText = status === 'late' ? '⚠️ (มาสาย)' : '✅ (ตรงเวลา)';
     const lineMsg = {
       type: 'text',
@@ -494,15 +567,9 @@ const processScanCheckIn = async (req, res) => {
       WHERE user_id = ? AND work_date >= ? AND (status = 'present' OR status = 'late')
     `, [user_id, startOfMonth]);
 
-    const thaiFormattedDate = new Date().toLocaleDateString('th-TH', {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
-
     res.json({
       success: true,
+      action: 'clock_in',
       message: `ยืนยันตัวตนสำเร็จ! ลงเวลาเข้างานของ "${staff.fullname}" เวลา ${timeStr.slice(0, 5)} น. ${lateText} เรียบร้อยแล้ว`,
       staffName: staff.fullname,
       clockInTime: timeStr.slice(0, 5),

@@ -50,19 +50,25 @@
             <select class="form-select form-glass text-light py-2" id="selectStaff" required style="font-size: 1rem;">
               <option value="" disabled selected>-- กรุณาเลือกชื่อของคุณ --</option>
               <% staffList.forEach(s => {
-                   const alreadyIn = s.attendance && s.attendance.clock_in;
+                   const alreadyIn = Boolean(s.attendance && s.attendance.clock_in);
+                   const alreadyOut = Boolean(s.attendance && s.attendance.clock_out);
                    const isMe = currentUser && currentUser.id === s.id;
+                   const mode = alreadyOut ? 'done' : (alreadyIn ? 'clock_out' : 'clock_in');
+                   const tag = alreadyOut ? '(✓ เข้า-ออกครบแล้ว)' : (alreadyIn ? '(รอลงเวลาออกงาน / OT)' : '');
               %>
-                <option value="<%= s.id %>" <%= isMe ? 'selected' : '' %> <%= alreadyIn ? 'disabled' : '' %>>
-                  <%= s.fullname %> <%= alreadyIn ? '(✓ ลงเวลาแล้ว)' : '' %> [<%= s.skills || 'ช่าง' %>]
+                <option value="<%= s.id %>" data-mode="<%= mode %>" <%= isMe ? 'selected' : '' %> <%= alreadyOut ? 'disabled' : '' %>>
+                  <%= s.fullname %> <%= tag %> [<%= s.skills || 'ช่าง' %>]
                 </option>
               <% }) %>
             </select>
           </div>
 
-          <div class="mb-4">
-            <label class="form-label text-muted small">หมายเหตุ (ถ้ามี)</label>
-            <input type="text" class="form-control form-glass text-light" id="inputNotes" placeholder="เช่น นำเครื่องมือมาเพิ่ม หรือเริ่มงานทันที">
+          <div class="mb-4" id="notesGroup">
+            <label class="form-label text-muted small" id="notesLabel">หมายเหตุ (ถ้ามี)</label>
+            <textarea class="form-control form-glass text-light" id="inputNotes" rows="2" placeholder="เช่น นำเครื่องมือมาเพิ่ม หรือเริ่มงานทันที"></textarea>
+            <div class="text-warning small mt-1 d-none" id="otHintText">
+              <i class="fa-solid fa-circle-info me-1"></i> หากเลิกงานหลัง 18:00 น. กรุณาระบุสรุปงานที่ทำค้างไว้ (เช่น "ถอดชุดเกียร์แล้ว รอประกอบพรุ่งนี้") เพื่อส่งให้เจ้าของอู่ตรวจสอบและอนุมัติ OT
+            </div>
           </div>
 
           <div id="statusAlert" class="alert d-none mb-3 py-2 px-3 small"></div>
@@ -115,13 +121,40 @@
   </div>
 
   <script>
+    const selectStaffEl = document.getElementById('selectStaff');
+    const submitBtnEl = document.getElementById('btnSubmitCheckIn');
+    const notesLabelEl = document.getElementById('notesLabel');
+    const notesInputEl = document.getElementById('inputNotes');
+    const otHintEl = document.getElementById('otHintText');
+
+    function syncScanModeUI() {
+      const opt = selectStaffEl.options[selectStaffEl.selectedIndex];
+      const mode = opt ? opt.dataset.mode : 'clock_in';
+      if (mode === 'clock_out') {
+        submitBtnEl.className = 'btn btn-warning text-dark w-100 py-3 fw-bold rounded-pill shadow-lg d-flex align-items-center justify-content-center gap-2';
+        submitBtnEl.innerHTML = '<i class="fa-solid fa-flag-checkered fs-5"></i> ยืนยันลงเวลาออกงาน / ส่งคำขอ OT';
+        notesLabelEl.innerHTML = '<i class="fa-solid fa-screwdriver-wrench text-warning me-1"></i> สรุปงานที่ทำ / งานค้าง (กรณีทำ OT)';
+        notesInputEl.placeholder = 'เช่น รื้อชุดเกียร์ Honda Civic ค้างไว้ รอประกอบพรุ่งนี้เช้า';
+        otHintEl.classList.remove('d-none');
+      } else {
+        submitBtnEl.className = 'btn btn-primary w-100 py-3 fw-bold rounded-pill shadow-lg d-flex align-items-center justify-content-center gap-2';
+        submitBtnEl.innerHTML = '<i class="fa-solid fa-fingerprint fs-5"></i> ยืนยันการเข้างานทันที';
+        notesLabelEl.textContent = 'หมายเหตุ (ถ้ามี)';
+        notesInputEl.placeholder = 'เช่น นำเครื่องมือมาเพิ่ม หรือเริ่มงานทันที';
+        otHintEl.classList.add('d-none');
+      }
+    }
+
+    selectStaffEl.addEventListener('change', syncScanModeUI);
+    syncScanModeUI();
+
     document.getElementById('scanCheckInForm').addEventListener('submit', function(e) {
       e.preventDefault();
 
-      const userId = document.getElementById('selectStaff').value;
-      const notes = document.getElementById('inputNotes').value;
+      const userId = selectStaffEl.value;
+      const notes = notesInputEl.value;
       const token = '<%= token %>';
-      const btn = document.getElementById('btnSubmitCheckIn');
+      const btn = submitBtnEl;
       const alertBox = document.getElementById('statusAlert');
 
       btn.disabled = true;
@@ -134,13 +167,14 @@
         body: JSON.stringify({
           user_id: userId,
           token: token,
-          notes: notes
+          notes: notes,
+          ot_note: notes
         })
       })
       .then(res => res.json())
       .then(data => {
         btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-fingerprint fs-5"></i> ยืนยันการเข้างานทันที';
+        syncScanModeUI();
 
         if (data.success) {
           document.getElementById('checkInFormContainer').classList.add('d-none');
@@ -151,7 +185,14 @@
           document.getElementById('resClockInTime').textContent = data.clockInTime + ' น.';
           document.getElementById('resMonthCount').textContent = data.totalDaysThisMonth + ' วัน';
 
-          if (data.status === 'late') {
+          if (data.action === 'clock_out') {
+            document.getElementById('successTitle').textContent = 'ลงเวลาออกงานสำเร็จ!';
+            if (data.otHours && data.otHours > 0) {
+              document.getElementById('resStatusBadge').innerHTML = '<span class="badge bg-warning text-dark px-2 py-1"><i class="fa-solid fa-clock me-1"></i>OT ' + data.otHours + ' ชม. (รอเจ้าของอู่อนุมัติ)</span>';
+            } else {
+              document.getElementById('resStatusBadge').innerHTML = '<span class="badge bg-info text-dark px-2 py-1"><i class="fa-solid fa-flag-checkered me-1"></i>ออกงานปกติ</span>';
+            }
+          } else if (data.status === 'late') {
             document.getElementById('resStatusBadge').innerHTML = '<span class="badge bg-warning text-dark px-2 py-1"><i class="fa-solid fa-triangle-exclamation me-1"></i>มาสาย</span>';
           } else {
             document.getElementById('resStatusBadge').innerHTML = '<span class="badge bg-success text-white px-2 py-1"><i class="fa-solid fa-check me-1"></i>มาทำงาน (ตรงเวลา)</span>';
@@ -163,7 +204,7 @@
       })
       .catch(err => {
         btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-fingerprint fs-5"></i> ยืนยันการเข้างานทันที';
+        syncScanModeUI();
         alertBox.className = 'alert alert-danger py-2 px-3 small';
         alertBox.textContent = 'เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์';
       });

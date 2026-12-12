@@ -385,6 +385,24 @@ app.get('/health', async (req, res) => {
   } catch (err) {
     if (err.code !== 'ER_DUP_FIELDNAME') console.error('[Migration Error] ot_hours:', err.message);
   }
+  try {
+    await db.query("ALTER TABLE attendances ADD COLUMN ot_status ENUM('none', 'pending', 'approved', 'rejected') DEFAULT 'none'");
+    console.log('[Migration] Column ot_status added to table attendances.');
+  } catch (err) {
+    if (err.code !== 'ER_DUP_FIELDNAME') console.error('[Migration Error] ot_status:', err.message);
+  }
+  try {
+    await db.query("ALTER TABLE attendances ADD COLUMN ot_note TEXT DEFAULT NULL");
+    console.log('[Migration] Column ot_note added to table attendances.');
+  } catch (err) {
+    if (err.code !== 'ER_DUP_FIELDNAME') console.error('[Migration Error] ot_note:', err.message);
+  }
+  try {
+    await db.query("ALTER TABLE attendances ADD COLUMN ot_approved_at DATETIME DEFAULT NULL");
+    console.log('[Migration] Column ot_approved_at added to table attendances.');
+  } catch (err) {
+    if (err.code !== 'ER_DUP_FIELDNAME') console.error('[Migration Error] ot_approved_at:', err.message);
+  }
 })();
 
 
