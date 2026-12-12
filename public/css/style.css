@@ -1219,3 +1219,24 @@ select.form-glass {
 [data-theme="light"] .top-header .dropdown-menu .dropdown-item:hover {
   color: #0F172A !important;
 }
+
+[data-theme="light"] .btn-outline-warning {
+  color: #92400e !important;
+  border-color: #b45309 !important;
+  background: rgba(254, 243, 199, 0.72) !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="light"] .btn-outline-warning:hover {
+  color: #ffffff !important;
+  background: #b45309 !important;
+  border-color: #92400e !important;
+}
+
+[data-theme="light"] .top-header .top-nav-link:hover,
+[data-theme="light"] .top-header .top-nav-link.active {
+  color: #7dd3fc !important;
+  border-bottom-color: #38bdf8 !important;
+  background: transparent !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95) !important;
+}
