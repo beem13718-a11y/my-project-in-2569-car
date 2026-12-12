@@ -179,7 +179,7 @@ app.get(['/', '/home'], async (req, res) => {
     }
   } catch (e) {}
   res.render('home', {
-    title: 'สมาร์ทการาจ (SmartGarage) - ศูนย์ซ่อมบำรุงรถยนต์ครบวงจร',
+    title: 'ระบบจัดการอู่ซ่อมรถ (AUTOMOTIVE WORKSHOP MANAGEMENT SYSTEM)',
     reviews: reviews,
     reviewSuccess: req.query.review_added === '1'
   });
