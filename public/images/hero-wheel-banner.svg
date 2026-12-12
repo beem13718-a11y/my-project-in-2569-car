@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 180" width="100%" height="180" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="50%" stop-color="#0e1628"/>
+      <stop offset="100%" stop-color="#0b0f17"/>
+    </linearGradient>
+    <linearGradient id="trackFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#475569" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#334155" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#1e293b" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="rimMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="toolboxBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <pattern id="tireTread" width="44" height="58" patternUnits="userSpaceOnUse">
+      <path d="M4,6 L18,16 L4,26" fill="none" stroke="url(#trackFade)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24,6 L38,16 L24,26" fill="none" stroke="url(#trackFade)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4,34 L18,44 L4,54" fill="none" stroke="url(#trackFade)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24,34 L38,44 L24,54" fill="none" stroke="url(#trackFade)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="0" y1="29" x2="44" y2="29" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="10 8"/>
+    </pattern>
+  </defs>
+
+  <rect width="1400" height="180" fill="url(#bgGrad)"/>
+
+  <!-- Subtle diagonal asphalt lines -->
+  <line x1="0" y1="178" x2="1400" y2="178" stroke="#1e293b" stroke-width="2"/>
+  <line x1="0" y1="2" x2="1400" y2="2" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.5"/>
+
+  <!-- Tire Tracks sweeping from the top-left wheel across to the right -->
+  <g transform="translate(88, 56) rotate(-1.6)">
+    <rect x="0" y="0" width="1340" height="58" rx="6" fill="url(#tireTread)"/>
+    <rect x="0" y="6" width="1280" height="4" fill="#0f172a" fill-opacity="0.5"/>
+    <rect x="0" y="48" width="1280" height="4" fill="#0f172a" fill-opacity="0.5"/>
+  </g>
+  <!-- Second subtle parallel tire track -->
+  <g transform="translate(130, 122) rotate(-1.6)" opacity="0.45">
+    <rect x="0" y="0" width="1180" height="32" rx="4" fill="url(#tireTread)"/>
+  </g>
+
+  <!-- Subtle speed accent lines -->
+  <line x1="170" y1="42" x2="620" y2="30" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="18 14"/>
+  <line x1="210" y1="145" x2="540" y2="136" stroke="#10b981" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="14 12"/>
+
+  <!-- Mechanic Toolbox placed near the wheel (bottom-left/center-left) -->
+  <g transform="translate(172, 66)">
+    <!-- Ground shadow -->
+    <ellipse cx="64" cy="96" rx="68" ry="8" fill="#020617" fill-opacity="0.8"/>
+    <!-- Wrench peeking out of toolbox -->
+    <g transform="translate(88, -10) rotate(22)">
+      <rect x="0" y="6" width="10" height="34" rx="3" fill="#94a3b8"/>
+      <circle cx="5" cy="6" r="9" fill="#cbd5e1"/>
+      <rect x="2" y="-2" width="6" height="9" fill="#0e1628"/>
+    </g>
+    <!-- Screwdriver peeking out -->
+    <g transform="translate(22, -6) rotate(-18)">
+      <rect x="3" y="14" width="4" height="24" fill="#cbd5e1"/>
+      <rect x="0" y="0" width="10" height="18" rx="4" fill="#10b981"/>
+      <line x1="2" y1="6" x2="8" y2="6" stroke="#064e3b" stroke-width="1.5"/>
+    </g>
+    <!-- Handle -->
+    <path d="M40,22 L40,12 C40,8 44,6 48,6 L80,6 C84,6 88,8 88,12 L88,22" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+    <!-- Lower box body -->
+    <rect x="6" y="42" width="116" height="50" rx="6" fill="url(#toolboxBody)" stroke="#475569" stroke-width="2.5"/>
+    <!-- Lid -->
+    <rect x="4" y="22" width="120" height="24" rx="6" fill="#263348" stroke="#38bdf8" stroke-width="2"/>
+    <!-- Drawer divider -->
+    <line x1="12" y1="68" x2="116" y2="68" stroke="#334155" stroke-width="2"/>
+    <rect x="48" y="55" width="32" height="5" rx="2.5" fill="#64748b"/>
+    <rect x="48" y="79" width="32" height="5" rx="2.5" fill="#64748b"/>
+    <!-- Latches -->
+    <rect x="26" y="38" width="12" height="12" rx="2" fill="#10b981" stroke="#064e3b" stroke-width="1.5"/>
+    <rect x="90" y="38" width="12" height="12" rx="2" fill="#10b981" stroke="#064e3b" stroke-width="1.5"/>
+    <!-- Label badge -->
+    <rect x="46" y="29" width="36" height="9" rx="2" fill="#0b1120"/>
+    <text x="64" y="36" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="6.5" font-weight="bold">TOOLS</text>
+  </g>
+
+  <!-- Detailed Car Wheel on the Top-Left -->
+  <g transform="translate(86, 86)">
+    <!-- Soft wheel glow -->
+    <circle cx="0" cy="0" r="76" fill="#38bdf8" fill-opacity="0.08"/>
+    <!-- Outer rubber tire -->
+    <circle cx="0" cy="0" r="68" fill="#0f172a" stroke="#1e293b" stroke-width="5"/>
+    <!-- Tire sidewall tread notches -->
+    <circle cx="0" cy="0" r="62" fill="none" stroke="#334155" stroke-width="10" stroke-dasharray="12 8"/>
+    <!-- Inner tire wall -->
+    <circle cx="0" cy="0" r="53" fill="#090d16" stroke="#475569" stroke-width="2"/>
+    <!-- Alloy rim outer ring -->
+    <circle cx="0" cy="0" r="46" fill="#111827" stroke="url(#rimMetal)" stroke-width="4.5"/>
+    <!-- Brake rotor behind spokes -->
+    <circle cx="0" cy="0" r="34" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+    <!-- Green brake caliper accent -->
+    <path d="M22,-22 A31,31 0 0,1 32,8 L23,6 A22,22 0 0,0 16,-16 Z" fill="#10b981"/>
+    <!-- 5 Sport Alloy Spokes -->
+    <g stroke="url(#rimMetal)" stroke-width="7" stroke-linecap="round">
+      <line x1="0" y1="0" x2="0" y2="-40"/>
+      <line x1="0" y1="0" x2="38" y2="-12"/>
+      <line x1="0" y1="0" x2="24" y2="32"/>
+      <line x1="0" y1="0" x2="-24" y2="32"/>
+      <line x1="0" y1="0" x2="-38" y2="-12"/>
+    </g>
+    <!-- Center hub cap -->
+    <circle cx="0" cy="0" r="13" fill="#0b1120" stroke="#38bdf8" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="5" fill="#38bdf8"/>
+    <!-- Lug nuts -->
+    <circle cx="0" cy="-19" r="2.2" fill="#e2e8f0"/>
+    <circle cx="18" cy="-6" r="2.2" fill="#e2e8f0"/>
+    <circle cx="11" cy="15" r="2.2" fill="#e2e8f0"/>
+    <circle cx="-11" cy="15" r="2.2" fill="#e2e8f0"/>
+    <circle cx="-18" cy="-6" r="2.2" fill="#e2e8f0"/>
+  </g>
+</svg>
