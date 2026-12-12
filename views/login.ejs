@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= title %> | ระบบจัดการอู่ซ่อมรถ</title>
+  <link rel="icon" type="image/jpeg" href="/images/logo-shield-car.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Kanit:ital,wght@0,600;0,700;0,800;1,800&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -77,11 +78,13 @@
       width: 58px;
       height: 58px;
       border-radius: 14px;
-      background: radial-gradient(circle at 30% 30%, #1e293b 0%, #05080f 100%);
+      background: #0b1220;
       border: 2px solid #22d3ee;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
+      padding: 0;
       box-shadow: 0 0 22px rgba(34, 211, 238, 0.55), inset 0 0 12px rgba(250, 204, 21, 0.25);
     }
     .brand-name-th {
@@ -195,16 +198,18 @@
       margin-bottom: 22px;
     }
     .logo-svg-badge {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
-      background: #0b1120;
+      width: 104px;
+      height: 104px;
+      border-radius: 24px;
+      background: #0f172a;
       border: 2px solid #38bdf8;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
-      margin-bottom: 12px;
+      overflow: hidden;
+      padding: 0;
+      box-shadow: 0 0 24px rgba(14, 165, 233, 0.38);
+      margin-bottom: 14px;
     }
     .app-title {
       font-size: 1.48rem;
@@ -303,15 +308,7 @@
     <div class="taskbar-container">
       <a href="/" class="brand-link">
         <div class="brand-crest">
-          <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M32 4L56 14V32C56 46 45 56 32 60C19 56 8 46 8 32V14L32 4Z" fill="#090d16" stroke="#22D3EE" stroke-width="3"/>
-            <path d="M32 10L50 18V31C50 42 42 50 32 53C22 50 14 42 14 31V18L32 10Z" fill="rgba(34,211,238,0.12)" stroke="#FDE047" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <path d="M18 35L23 23H41L46 35H18Z" fill="#FDE047" fill-opacity="0.22" stroke="#FDE047" stroke-width="2.2"/>
-            <rect x="16" y="34" width="32" height="9" rx="3.5" fill="#22D3EE"/>
-            <circle cx="23" cy="43" r="4.5" fill="#05080f" stroke="#FDE047" stroke-width="2.4"/>
-            <circle cx="41" cy="43" r="4.5" fill="#05080f" stroke="#FDE047" stroke-width="2.4"/>
-            <path d="M22 18L29 22M42 18L35 22" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>
+          <img src="/images/logo-shield-car.jpg" alt="โลโก้ระบบจัดการอู่ซ่อมรถ" style="width: 100%; height: 100%; object-fit: cover; display: block;">
         </div>
         <div>
           <div class="brand-name-th">ระบบจัดการอู่ซ่อมรถ</div>
@@ -343,14 +340,7 @@
     <div class="login-box">
       <div class="logo-wrap">
         <div class="logo-svg-badge">
-          <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M14 36L20 22H44L50 36H14Z" stroke="#38BDF8" stroke-width="3" fill="rgba(56,189,248,0.15)"/>
-            <rect x="10" y="35" width="44" height="11" rx="4" fill="#38BDF8"/>
-            <circle cx="20" cy="46" r="5" fill="#090D16" stroke="#E2E8F0" stroke-width="3"/>
-            <circle cx="44" cy="46" r="5" fill="#090D16" stroke="#E2E8F0" stroke-width="3"/>
-            <path d="M8 54H56" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
-            <path d="M18 54V59M46 54V59" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
-          </svg>
+          <img src="/images/logo-gear-gt.jpg" alt="โลโก้อู่ซ่อมรถ" style="width: 100%; height: 100%; object-fit: cover; display: block;">
         </div>
         <h1 class="app-title">เข้าสู่ระบบพนักงานอู่</h1>
         <div class="app-subtitle">ระบบจัดการอู่ซ่อมรถ (AUTOMOTIVE WORKSHOP MANAGEMENT SYSTEM)</div>
