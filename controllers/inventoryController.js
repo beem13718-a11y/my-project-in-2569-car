@@ -8,13 +8,13 @@ const getAllInventory = async (req, res) => {
 
   try {
 
-    const [categories] = await db.query('SELECT DISTINCT category FROM inventory WHERE category IS NOT NULL AND category != "" ORDER BY category ASC');
+    const [categories] = await db.query("SELECT DISTINCT category FROM inventory WHERE category IS NOT NULL AND category != '' ORDER BY category ASC");
 
 
-    const [suppliers] = await db.query('SELECT DISTINCT supplier FROM inventory WHERE supplier IS NOT NULL AND supplier != "" ORDER BY supplier ASC');
+    const [suppliers] = await db.query("SELECT DISTINCT supplier FROM inventory WHERE supplier IS NOT NULL AND supplier != '' ORDER BY supplier ASC");
 
 
-    const [partNames] = await db.query('SELECT DISTINCT part_name FROM inventory WHERE part_name IS NOT NULL AND part_name != "" ORDER BY part_name ASC');
+    const [partNames] = await db.query("SELECT DISTINCT part_name FROM inventory WHERE part_name IS NOT NULL AND part_name != '' ORDER BY part_name ASC");
 
     let sql = 'SELECT * FROM inventory WHERE 1=1';
     const params = [];

@@ -17,9 +17,9 @@ const getAllVehicles = async (req, res) => {
     const [customers] = await db.query('SELECT id, fullname, phone FROM customers ORDER BY fullname ASC');
 
 
-    const [brands] = await db.query('SELECT DISTINCT brand FROM vehicles WHERE brand IS NOT NULL AND brand != "" ORDER BY brand ASC');
+    const [brands] = await db.query("SELECT DISTINCT brand FROM vehicles WHERE brand IS NOT NULL AND brand != '' ORDER BY brand ASC");
 
-    let modelsSql = 'SELECT DISTINCT model FROM vehicles WHERE model IS NOT NULL AND model != ""';
+    let modelsSql = "SELECT DISTINCT model FROM vehicles WHERE model IS NOT NULL AND model != ''";
     const modelsParams = [];
     if (brand) {
       modelsSql += ' AND brand = ?';
@@ -109,7 +109,7 @@ const getAllVehicles = async (req, res) => {
     paramsSelect.push(limit, offset);
 
     const [rows] = await db.query(sql, paramsSelect);
-    const [colors] = await db.query('SELECT DISTINCT color FROM vehicles WHERE color IS NOT NULL AND color != "" ORDER BY color ASC');
+    const [colors] = await db.query("SELECT DISTINCT color FROM vehicles WHERE color IS NOT NULL AND color != '' ORDER BY color ASC");
 
     res.render('vehicles/index', {
       title: 'ข้อมูลรถยนต์',

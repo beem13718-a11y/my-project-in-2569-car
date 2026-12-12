@@ -281,6 +281,7 @@ function translateSqlForSqlite(sql) {
     return { showCreateTable: showCreateMatch[1] };
   }
 
+  s = s.replace(/"([^"]*)"/g, "'$1'");
   s = s.replace(/INSERT\s+IGNORE\s+INTO/gi, 'INSERT OR IGNORE INTO');
   s = s.replace(/ON\s+DUPLICATE\s+KEY\s+UPDATE\s+value\s*=\s*\?/gi, 'ON CONFLICT(`key`) DO UPDATE SET value = ?');
   s = s.replace(/DATE_SUB\s*\(\s*(?:CURDATE\(\)|CURRENT_DATE\(\))\s*,\s*INTERVAL\s+(\d+)\s+MONTH\s*\)/gi, "date('now', 'localtime', '-$1 months')");
