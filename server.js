@@ -221,10 +221,33 @@ app.get('/reports', isAuthenticated, (req, res) => {
   res.redirect('/finances');
 });
 
+app.get('/api/notifications/summary', isAuthenticated, async (req, res) => {
+  try {
+    const role = req.session.user ? req.session.user.role : '';
+    const [lowStock] = await db.query('SELECT id, part_name, stock_qty, min_qty FROM inventory WHERE stock_qty <= min_qty ORDER BY stock_qty ASC LIMIT 5');
+    let pendingPay = [];
+    if (role === 'owner' || role === 'receptionist') {
+      const [payRows] = await db.query("SELECT id, description, amount, status FROM finances WHERE type = 'income' AND status IN ('pending', 'installment') ORDER BY transaction_date DESC LIMIT 5");
+      pendingPay = payRows;
+    }
+    let pendingOt = [];
+    if (role === 'owner') {
+      const [otRows] = await db.query("SELECT a.id, a.work_date, a.ot_hours, a.ot_note, u.fullname FROM attendances a JOIN users u ON a.user_id = u.id WHERE a.ot_status = 'pending' ORDER BY a.work_date DESC LIMIT 5");
+      pendingOt = otRows;
+    }
+    const [recentLogs] = await db.query("SELECT rl.repair_id, rl.notes, rl.created_at, v.license_plate FROM repair_logs rl JOIN repairs r ON rl.repair_id = r.id JOIN vehicles v ON r.vehicle_id = v.id ORDER BY rl.created_at DESC LIMIT 4");
+    const totalAlerts = lowStock.length + pendingPay.length + pendingOt.length;
+    res.json({ success: true, totalAlerts, lowStock, pendingPay, pendingOt, recentLogs });
+  } catch (err) {
+    res.status(500).json({ success: false, totalAlerts: 0, lowStock: [], pendingPay: [], pendingOt: [], recentLogs: [] });
+  }
+});
+
 app.get('/notifications', isAuthenticated, async (req, res) => {
   try {
     const [lowStockItems] = await db.query('SELECT * FROM inventory WHERE stock_qty <= min_qty ORDER BY stock_qty ASC LIMIT 20');
     const [pendingFinances] = await db.query("SELECT * FROM finances WHERE type = 'income' AND status IN ('pending', 'installment') ORDER BY transaction_date DESC LIMIT 20");
+    const [pendingOts] = (req.session.user && req.session.user.role === 'owner') ? await db.query("SELECT a.*, u.fullname FROM attendances a JOIN users u ON a.user_id = u.id WHERE a.ot_status = 'pending' ORDER BY a.work_date DESC LIMIT 20") : [[]];
     const [recentLogs] = await db.query(`
       SELECT rl.*, v.license_plate, u.fullname AS updated_by_name
       FROM repair_logs rl
@@ -238,6 +261,7 @@ app.get('/notifications', isAuthenticated, async (req, res) => {
       activePage: 'notifications',
       lowStockItems: lowStockItems,
       pendingFinances: pendingFinances,
+      pendingOts: pendingOts,
       recentLogs: recentLogs
     });
   } catch (err) {

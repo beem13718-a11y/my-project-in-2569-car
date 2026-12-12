@@ -8,6 +8,32 @@
 </div>
 
 <div class="row g-4 mb-4">
+  <% if (user && user.role === 'owner') { %>
+    <div class="col-12">
+      <div class="glass-card border-warning border-opacity-50">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="text-warning mb-0"><i class="fa-solid fa-clock me-2"></i>คำขอทำงานล่วงเวลา (OT) รออนุมัติ</h5>
+          <a href="/mechanics" class="btn btn-sm btn-warning text-dark fw-bold">ไปตรวจสอบและอนุมัติ</a>
+        </div>
+        <% if (typeof pendingOts === 'undefined' || !pendingOts || pendingOts.length === 0) { %>
+          <div class="text-muted small py-2 text-center">ไม่มีคำขอ OT ที่รอการตรวจสอบในขณะนี้</div>
+        <% } else { %>
+          <div class="d-flex flex-column gap-2">
+            <% pendingOts.forEach(ot => { %>
+              <div class="p-2.5 rounded-3 bg-dark bg-opacity-50 border border-warning border-opacity-25 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                  <div class="fw-bold text-light"><%= ot.fullname %> <span class="text-muted small font-monospace">• <%= String(ot.work_date).slice(0,10) %></span></div>
+                  <div class="small text-muted"><%= ot.ot_note || 'ไม่ได้แนบสรุปงานค้าง' %></div>
+                </div>
+                <span class="badge bg-warning text-dark fw-bold">ขอ OT <%= ot.ot_hours %> ชม.</span>
+              </div>
+            <% }) %>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  <% } %>
+
   <div class="col-lg-6">
     <div class="glass-card h-100">
       <div class="d-flex justify-content-between align-items-center mb-3">
