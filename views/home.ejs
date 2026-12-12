@@ -155,7 +155,8 @@
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
       transition: all 0.15s ease;
     }
-    .taskbar-link:hover {
+    .taskbar-link:hover,
+    .taskbar-link.active {
       border-bottom-color: #38bdf8;
       color: #7dd3fc;
     }
@@ -403,7 +404,7 @@
       </a>
 
       <nav class="taskbar-nav">
-        <a href="#services" class="taskbar-link">หน้าแรกอู่</a>
+        <a href="#services" class="taskbar-link active">หน้าแรกอู่</a>
         <a href="#services" class="taskbar-link">งานบริการซ่อม</a>
         <a href="#reviews" class="taskbar-link">รีวิวจากลูกค้า</a>
         <a href="#contact" class="taskbar-link">ติดต่ออู่</a>
@@ -611,5 +612,39 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function () {
+      const links = document.querySelectorAll('.taskbar-nav .taskbar-link');
+      links.forEach(function (link) {
+        link.addEventListener('click', function () {
+          links.forEach(function (l) { l.classList.remove('active'); });
+          this.classList.add('active');
+        });
+      });
+      const sections = ['contact', 'reviews', 'services'];
+      window.addEventListener('scroll', function () {
+        const scrollPos = window.scrollY + 140;
+        let current = 'services';
+        sections.forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= scrollPos) {
+            current = id;
+          }
+        });
+        links.forEach(function (l) {
+          const href = l.getAttribute('href');
+          if (current === 'services') {
+            if (l.textContent.trim() === 'หน้าแรกอู่') {
+              l.classList.add('active');
+            } else {
+              l.classList.remove('active');
+            }
+          } else {
+            l.classList.toggle('active', href === '#' + current);
+          }
+        });
+      }, { passive: true });
+    })();
+  </script>
 </body>
 </html>

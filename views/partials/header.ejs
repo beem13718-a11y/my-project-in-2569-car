@@ -125,7 +125,7 @@
         
         <div class="header-right d-flex align-items-center gap-3">
           
-          <button type="button" class="btn btn-glass-secondary d-flex align-items-center shadow-sm" id="themeToggleBtn" title="สลับโหมดมืด / สว่าง (Dark / Light Theme)" style="border-radius: 8px; font-size: 0.82rem; height: 34px; gap: 6px; padding: 0 11px;">
+          <button type="button" class="btn btn-glass-secondary d-flex align-items-center justify-content-center shadow-sm" id="themeToggleBtn" title="สลับโหมดมืด / สว่าง (Dark / Light Theme)" style="border-radius: 8px; font-size: 0.82rem; height: 34px; width: 116px; gap: 6px; padding: 0 10px; white-space: nowrap; flex-shrink: 0;">
             <i class="fa-solid fa-moon text-warning" id="themeIcon"></i>
             <span class="d-none d-sm-inline small" id="themeLabel">โหมดมืด</span>
           </button>
@@ -217,3 +217,14 @@
 
       
       <main class="content-body">
+      <script>
+        (function () {
+          const path = window.location.pathname;
+          document.querySelectorAll('.top-nav .top-nav-link').forEach(function (link) {
+            const href = link.getAttribute('href');
+            if (href && href !== '/' && (path === href || path.startsWith(href + '/'))) {
+              link.classList.add('active');
+            }
+          });
+        })();
+      </script>
