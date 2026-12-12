@@ -166,17 +166,18 @@
             }
           %>
             <div class="dropdown">
-              <button class="btn btn-glass-primary dropdown-toggle d-flex align-items-center gap-2 py-1.5" 
-                      style="border-color: <%= user.role === 'owner' ? 'rgba(255, 107, 0, 0.35)' : 'rgba(0, 229, 255, 0.35)' %>;
-                             box-shadow: 0 0 10px <%= user.role === 'owner' ? 'rgba(255, 107, 0, 0.05)' : 'rgba(0, 229, 255, 0.05)' %>;"
+              <button class="btn dropdown-toggle d-flex align-items-center gap-2" 
+                      style="height: 32px; padding: 3px 10px 3px 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); color: #e2e8f0; box-shadow: none; font-size: 0.76rem; transition: background 0.15s ease, border-color 0.15s ease;"
+                      onmouseover="this.style.background='rgba(255,255,255,0.12)';this.style.borderColor='rgba(56,189,248,0.45)';"
+                      onmouseout="this.style.background='rgba(255,255,255,0.06)';this.style.borderColor='rgba(255,255,255,0.16)';"
                       type="button" id="userMenuDropdown" data-bs-toggle="dropdown" aria-expanded="false">
                 <div class="user-avatar d-flex align-items-center justify-content-center" 
-                     style="width: 26px; height: 26px; font-size: 0.75rem; border-radius: 6px; box-shadow: none; 
+                     style="width: 22px; height: 22px; font-size: 0.66rem; border-radius: 50%; box-shadow: none; flex-shrink: 0;
                             background: <%= roleBg %>; 
-                            color: #fff; font-weight: bold; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">
+                            color: #fff; font-weight: 700;">
                   <%= roleLetter %>
                 </div>
-                <span class="small fw-semibold text-light"><%= cleanFullname %></span>
+                <span style="font-size: 0.76rem; font-weight: 500; color: #e2e8f0; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><%= cleanFullname %></span>
               </button>
               <ul class="dropdown-menu dropdown-menu-end text-light" aria-labelledby="userMenuDropdown" style="background: rgba(14, 16, 22, 0.95); border: 1px solid var(--card-border); backdrop-filter: var(--glass-blur); min-width: 210px;">
                 <li class="px-3 py-2 border-bottom border-secondary border-opacity-25 mb-1">
