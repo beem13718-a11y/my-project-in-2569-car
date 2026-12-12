@@ -26,10 +26,13 @@
       position: sticky;
       top: 0;
       z-index: 1050;
-      background: rgba(11, 15, 23, 0.92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
-      padding: 12px 0;
+      background:
+        linear-gradient(90deg, rgba(7, 12, 23, 0.72) 0%, rgba(11, 15, 23, 0.56) 45%, rgba(7, 12, 23, 0.72) 100%),
+        url('/images/hero-wheel-banner.svg') left center / cover no-repeat,
+        #0b0f17;
+      border-bottom: 1.5px solid rgba(56, 189, 248, 0.35);
+      padding: 18px 0;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
     }
     .taskbar-container {
       max-width: 1280px;
@@ -128,39 +131,10 @@
       color: #38bdf8;
     }
 
-    .wheel-track-banner {
-      width: 100%;
-      max-width: 1280px;
-      margin: 18px auto 0 auto;
-      padding: 0 20px;
-    }
-    .wheel-track-frame {
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      background: #0b1120;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-    }
-    .wheel-track-frame img {
-      width: 100%;
-      height: 155px;
-      object-fit: cover;
-      object-position: left center;
-      display: block;
-    }
-    @media (max-width: 768px) {
-      .wheel-track-frame img {
-        height: 115px;
-      }
-    }
     .hero-section {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 28px 20px 56px 20px;
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 40px;
-      align-items: center;
+      padding: 30px 20px 44px 20px;
     }
     @media (max-width: 992px) {
       .hero-section {
@@ -413,40 +387,9 @@
     </div>
   </header>
 
-  <div class="wheel-track-banner" aria-hidden="true">
-    <div class="wheel-track-frame">
-      <img src="/images/hero-wheel-banner.svg" alt="Car wheel tire track and toolbox">
-    </div>
-  </div>
-
   <section class="hero-section" id="hero">
-    <div>
-      <div class="hero-tag">
-        <i class="fa-solid fa-screwdriver-wrench"></i> ศูนย์บริการซ่อมบำรุงรถยนต์ครบวงจร
-      </div>
-      <h1 class="hero-title">
-        ดูแลเครื่องยนต์และช่วงล่าง<br>
-        <span>มาตรฐานมืออาชีพ</span> โปร่งใสทุกขั้นตอน
-      </h1>
-      <p class="hero-sub">
-        ตรวจเช็กอาการด้วยระบบวิเคราะห์รถยนต์ ประเมินราคาก่อนซ่อมทุกคัน พร้อมระบบติดตามสถานะงานซ่อมและดูรูปถ่ายก่อน-หลังซ่อมผ่านหน้าเว็บได้ตลอด 24 ชั่วโมง
-      </p>
-
-      <form action="/public/track" method="GET" class="hero-search-bar">
-        <input type="text" name="plate" class="hero-search-input" placeholder="กรอกเลขทะเบียนรถของคุณ เช่น กก 1234, วว 9999..." required>
-        <button type="submit" class="hero-search-btn">
-          <i class="fa-solid fa-magnifying-glass me-1"></i> เช็กสถานะรถ
-        </button>
-      </form>
-      <div class="d-flex gap-4 mt-3 text-secondary" style="font-size: 0.84rem;">
-        <span><i class="fa-solid fa-check text-success me-1"></i> ตรวจเช็กเบื้องต้นฟรี</span>
-        <span><i class="fa-solid fa-check text-success me-1"></i> อะไหล่แท้ตรงรุ่น</span>
-        <span><i class="fa-solid fa-check text-success me-1"></i> รับประกันงานซ่อม</span>
-      </div>
-    </div>
-
     <div class="hero-image-card">
-      <img src="/images/hero-garage.svg" alt="SmartGarage Workshop">
+      <img src="/images/hero-garage.svg" alt="SmartGarage Workshop" style="height: 360px;">
       <div class="hero-image-overlay">
         <div>
           <div class="fw-bold text-white" style="font-size: 0.96rem;">
