@@ -1,5 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
+@font-face {
+  font-family: 'RacingSpeedTH';
+  src: url('/fonts/RacingSpeedTH-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
   --bg-color: #0A0B10; 
   --card-bg: rgba(20, 22, 28, 0.75); 
@@ -1259,4 +1267,20 @@ select.form-glass {
 
 [data-theme="light"] .top-header #themeToggleBtn:hover {
   background: #E2E8F0 !important;
+}
+
+.top-nav-link,
+.sidebar .nav-link,
+.content-body h1,
+.content-body h2,
+.content-body h3,
+.content-body h4,
+.page-title {
+  font-family: 'RacingSpeedTH', 'IBM Plex Sans Thai', sans-serif !important;
+  font-style: italic;
+  letter-spacing: 0.35px;
+}
+
+.top-nav-link {
+  font-size: 0.96rem !important;
 }
