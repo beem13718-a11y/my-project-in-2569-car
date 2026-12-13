@@ -1279,6 +1279,13 @@ select.form-glass {
   letter-spacing: 0.35px;
 }
 
+.normal-amp {
+  font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+}
+
 .top-nav-link {
   font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif !important;
   font-style: normal !important;

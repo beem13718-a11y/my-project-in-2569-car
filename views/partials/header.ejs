@@ -261,5 +261,31 @@
               link.classList.add('active');
             }
           });
+          document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.content-body h1, .content-body h2, .content-body h3, .content-body h4, .page-title').forEach(function (el) {
+              const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+              const nodes = [];
+              let n;
+              while ((n = walker.nextNode())) {
+                if (n.nodeValue && n.nodeValue.includes('&') && (!n.parentElement || !n.parentElement.classList.contains('normal-amp'))) {
+                  nodes.push(n);
+                }
+              }
+              nodes.forEach(function (tn) {
+                const frag = document.createDocumentFragment();
+                const parts = tn.nodeValue.split('&');
+                parts.forEach(function (part, idx) {
+                  if (part) frag.appendChild(document.createTextNode(part));
+                  if (idx < parts.length - 1) {
+                    const span = document.createElement('span');
+                    span.className = 'normal-amp';
+                    span.textContent = '&';
+                    frag.appendChild(span);
+                  }
+                });
+                tn.parentNode.replaceChild(frag, tn);
+              });
+            });
+          });
         })();
       </script>
