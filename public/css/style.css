@@ -1269,8 +1269,6 @@ select.form-glass {
   background: #E2E8F0 !important;
 }
 
-.top-nav-link,
-.sidebar .nav-link,
 .content-body h1,
 .content-body h2,
 .content-body h3,
@@ -1282,9 +1280,12 @@ select.form-glass {
 }
 
 .top-nav-link {
-  font-size: 0.81rem !important;
+  font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+  font-size: 0.86rem !important;
   white-space: nowrap !important;
   flex-shrink: 0 !important;
-  padding: 6px 6px !important;
-  gap: 4px !important;
+  padding: 6px 8px !important;
+  gap: 5px !important;
 }
