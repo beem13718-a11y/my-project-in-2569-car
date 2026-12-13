@@ -236,38 +236,55 @@
           <img src="/images/logo-shield-car.jpg" alt="โลโก้ระบบจัดการอู่ซ่อมรถ" style="width: 100%; height: 100%; object-fit: cover; display: block;">
         </div>
         <div class="d-inline-flex flex-column" style="line-height:1;">
-          <svg viewBox="0 0 388 54" style="height: 48px; width: auto; display: block; overflow: visible;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ระบบจัดการอู่ซ่อมรถ">
+          <svg viewBox="0 0 434 68" style="height: 58px; width: auto; display: block; overflow: visible;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ระบบจัดการอู่ซ่อมรถ">
             <defs>
-              <pattern id="carbonTrack" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <rect width="6" height="6" fill="#0d1118"/>
-                <rect width="3" height="3" fill="#18202c"/>
-                <rect x="3" y="3" width="3" height="3" fill="#141b26"/>
+              <pattern id="cbTrack" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+                <rect width="6" height="6" fill="#0b0e14"/>
+                <rect width="3" height="3" fill="#1c222e"/>
+                <rect x="3" y="3" width="3" height="3" fill="#151b26"/>
+                <rect x="0" y="3" width="3" height="3" fill="#0f131b"/>
               </pattern>
-              <mask id="thaiSpeedMaskTrack">
-                <rect x="0" y="0" width="388" height="54" fill="white"/>
-                <polygon points="36,12 41,10 26,34 25,33" fill="black"/>
-                <polygon points="79,34 81,35 94,18 91,18" fill="black"/>
-                <polygon points="122,9 125,9 114,25 113,24" fill="black"/>
-                <polygon points="154,28 156,29 170,13 167,13" fill="black"/>
-                <polygon points="205,11 208,11 196,29 194,28" fill="black"/>
-                <polygon points="244,33 247,34 260,16 257,16" fill="black"/>
-                <polygon points="292,10 295,10 282,27 281,26" fill="black"/>
-                <polygon points="334,26 337,27 351,11 348,11" fill="black"/>
+              <linearGradient id="rdTrack" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff2e3b"/>
+                <stop offset="50%" stop-color="#d90416"/>
+                <stop offset="100%" stop-color="#8b0000"/>
+              </linearGradient>
+              <linearGradient id="svTrack" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f8fafc"/>
+                <stop offset="45%" stop-color="#94a3b8"/>
+                <stop offset="100%" stop-color="#334155"/>
+              </linearGradient>
+              <filter id="rgTrack" x="-15%" y="-30%" width="130%" height="160%">
+                <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <mask id="mkTrack">
+                <rect x="0" y="0" width="434" height="68" fill="white"/>
+                <polygon points="62,48 64,48 80,10 76,10" fill="black"/>
+                <polygon points="108,8 112,8 99,34 97,34" fill="black"/>
+                <polygon points="148,46 151,46 164,19 161,19" fill="black"/>
+                <polygon points="196,8 200,8 186,36 184,36" fill="black"/>
+                <polygon points="244,48 247,48 263,11 259,11" fill="black"/>
+                <polygon points="298,9 302,9 287,36 285,36" fill="black"/>
+                <polygon points="348,47 351,47 366,12 362,12" fill="black"/>
               </mask>
             </defs>
-            <polygon points="20,4 378,4 360,40 2,40" fill="url(#carbonTrack)" stroke="rgba(148,163,184,0.28)" stroke-width="1"/>
-            <polygon points="12,4 19,4 1,40 -6,40" fill="#dc2626"/>
-            <polygon points="4,4 9,4 -9,40 -14,40" fill="#94a3b8"/>
-            <polygon points="382,4 388,4 370,40 364,40" fill="#dc2626"/>
-            <polygon points="391,4 395,4 377,40 373,40" fill="#94a3b8"/>
-            <text x="190" y="31" text-anchor="middle" fill="#ffffff" mask="url(#thaiSpeedMaskTrack)"
-                  style="font-family:'Chakra Petch','Kanit',sans-serif;font-weight:700;font-style:italic;font-size:29px;letter-spacing:0.8px;">
+            <polygon points="32,5 412,5 422,15 394,54 16,54 6,44" fill="url(#cbTrack)" stroke="#475569" stroke-width="1.2"/>
+            <polygon points="35,8 408,8 417,16 391,51 19,51 11,43" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="0.9"/>
+            <polygon points="16,3 27,3 2,56 -9,56" fill="url(#svTrack)"/>
+            <polygon points="420,3 431,3 406,56 395,56" fill="url(#svTrack)"/>
+            <polygon points="27,3 38,3 13,56 2,56" fill="url(#rdTrack)" filter="url(#rgTrack)"/>
+            <polygon points="409,3 420,3 395,56 384,56" fill="url(#rdTrack)" filter="url(#rgTrack)"/>
+            <polygon points="28,3 150,3 147,6 25,6" fill="#ef4444" filter="url(#rgTrack)"/>
+            <polygon points="297,3 418,3 415,6 294,6" fill="#ef4444" filter="url(#rgTrack)"/>
+            <polygon points="12,53 165,53 162,56 9,56" fill="#ef4444" filter="url(#rgTrack)"/>
+            <polygon points="245,53 400,53 397,56 242,56" fill="#ef4444" filter="url(#rgTrack)"/>
+            <text x="214" y="38" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="0.85" stroke-linejoin="round" mask="url(#mkTrack)"
+                  style="font-family:'Kanit','Chakra Petch',sans-serif;font-weight:800;font-style:italic;font-size:33px;letter-spacing:0.6px;">
               ระบบจัดการอู่ซ่อมรถ
             </text>
-            <polygon points="2,42 252,42 250,44 0,44" fill="#dc2626"/>
-            <polygon points="256,42 360,42 358,44 254,44" fill="#94a3b8"/>
-            <text x="180" y="53" text-anchor="middle" fill="#e2e8f0"
-                  style="font-family:'Orbitron',sans-serif;font-weight:700;font-style:italic;font-size:7.6px;letter-spacing:1.1px;">
+            <text x="206" y="65" text-anchor="middle" fill="#e2e8f0"
+                  style="font-family:'Orbitron',sans-serif;font-weight:700;font-style:italic;font-size:8px;letter-spacing:1.2px;">
               AUTOMOTIVE WORKSHOP MANAGEMENT SYSTEM
             </text>
           </svg>
