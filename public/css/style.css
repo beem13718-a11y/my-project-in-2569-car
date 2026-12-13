@@ -31,6 +31,11 @@
   padding: 0;
 }
 
+html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
 body {
   font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif;
   background-color: var(--bg-color);
