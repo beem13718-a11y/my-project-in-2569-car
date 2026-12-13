@@ -214,7 +214,7 @@ const clockIn = async (req, res) => {
     const lateText = status === 'late' ? '⚠️ (มาสาย)' : '✅ (ตรงเวลา)';
     const lineMsg = {
       type: 'text',
-      text: `🕒 [เช็คชื่อเข้างาน - BT Auto]\n• ลูกจ้าง: คุณ ${staff.fullname}\n• เวลาเข้างาน: ${timeStr.slice(0, 5)} น.\n• สถานะ: ${lateText}\n• วันที่: ${today}`
+      text: `🕒 [เช็คชื่อเข้างาน - ระบบจัดการอู่ซ่อมรถ]\n• ลูกจ้าง: คุณ ${staff.fullname}\n• เวลาเข้างาน: ${timeStr.slice(0, 5)} น.\n• สถานะ: ${lateText}\n• วันที่: ${today}`
     };
     notificationService.sendToAdmin([lineMsg]).catch(() => {});
 
@@ -258,7 +258,7 @@ const clockOut = async (req, res) => {
     const otInfo = suggestedOt > 0 ? `\n• OT รออนุมัติ: ${suggestedOt} ชม.${otNote ? `\n• งานค้าง: ${otNote}` : ''}` : '';
     const lineMsg = {
       type: 'text',
-      text: `🏁 [ลงเวลาออกงาน - BT Auto]\n• ลูกจ้าง: คุณ ${staff.fullname}\n• เวลาออกงาน: ${timeStr.slice(0, 5)} น.${otInfo}\n• วันที่: ${today}`
+      text: `🏁 [ลงเวลาออกงาน - ระบบจัดการอู่ซ่อมรถ]\n• ลูกจ้าง: คุณ ${staff.fullname}\n• เวลาออกงาน: ${timeStr.slice(0, 5)} น.${otInfo}\n• วันที่: ${today}`
     };
     notificationService.sendToAdmin([lineMsg]).catch(() => {});
 
@@ -504,7 +504,7 @@ const processScanCheckIn = async (req, res) => {
         : '';
       const lineMsg = {
         type: 'text',
-        text: `🏁 [สแกน QR ออกงาน - BT Auto]\n• ช่าง: คุณ ${staff.fullname}\n• เวลาออกงาน: ${timeStr.slice(0, 5)} น.${otLineText}\n• วันที่: ${today}`
+        text: `🏁 [สแกน QR ออกงาน - ระบบจัดการอู่ซ่อมรถ]\n• ช่าง: คุณ ${staff.fullname}\n• เวลาออกงาน: ${timeStr.slice(0, 5)} น.${otLineText}\n• วันที่: ${today}`
       };
       notificationService.sendToAdmin([lineMsg]).catch(() => {});
 
@@ -556,7 +556,7 @@ const processScanCheckIn = async (req, res) => {
     const lateText = status === 'late' ? '⚠️ (มาสาย)' : '✅ (ตรงเวลา)';
     const lineMsg = {
       type: 'text',
-      text: `📱 [สแกน QR เข้างาน - BT Auto]\n• ช่าง: คุณ ${staff.fullname}\n• เวลาเข้างาน: ${timeStr.slice(0, 5)} น.\n• สถานะ: ${lateText}\n• วันที่: ${today}`
+      text: `📱 [สแกน QR เข้างาน - ระบบจัดการอู่ซ่อมรถ]\n• ช่าง: คุณ ${staff.fullname}\n• เวลาเข้างาน: ${timeStr.slice(0, 5)} น.\n• สถานะ: ${lateText}\n• วันที่: ${today}`
     };
     notificationService.sendToAdmin([lineMsg]).catch(() => {});
 

@@ -465,7 +465,7 @@ const exportFinancesCsv = async (req, res) => {
     });
 
     const csvContent = '\uFEFF' + lines.join('\r\n');
-    const filename = `garageflow_finances_${new Date().toISOString().split('T')[0]}.csv`;
+    const filename = `workshop_finances_${new Date().toISOString().split('T')[0]}.csv`;
 
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
     res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);

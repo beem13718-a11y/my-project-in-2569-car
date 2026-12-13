@@ -447,7 +447,7 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`==================================================`);
-  console.log(` GarageFlow Server is running on port ${PORT}`);
+  console.log(` Automotive Workshop Management System Server is running on port ${PORT}`);
   console.log(` Local URL: http://localhost:${PORT}`);
   console.log(` Health check: http://localhost:${PORT}/health`);
   console.log(`==================================================`);

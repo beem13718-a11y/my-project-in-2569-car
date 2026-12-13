@@ -69,7 +69,7 @@ const updatePassword = async (req, res) => {
 
 const backupDatabase = async (req, res) => {
   try {
-    let sqlDump = `-- BT Auto GarageFlow Database Backup\n`;
+    let sqlDump = `-- Automotive Workshop Management System Database Backup\n`;
     sqlDump += `-- Date: ${new Date().toLocaleString('th-TH')}\n`;
     sqlDump += `\nSET FOREIGN_KEY_CHECKS=0;\n\n`;
 
@@ -108,7 +108,7 @@ const backupDatabase = async (req, res) => {
     sqlDump += `SET FOREIGN_KEY_CHECKS=1;\n`;
 
 
-    const filename = `backup-garageflow-${new Date().toISOString().split('T')[0]}.sql`;
+    const filename = `backup-workshop-${new Date().toISOString().split('T')[0]}.sql`;
     res.setHeader('Content-disposition', `attachment; filename=${filename}`);
     res.setHeader('Content-type', 'text/plain');
     res.charset = 'UTF-8';
@@ -234,7 +234,7 @@ const testLineNotification = async (req, res) => {
           backgroundColor: '#198754',
           paddingAll: '15px',
           contents: [
-            { type: 'text', text: 'BT AUTO GARAGE', weight: 'bold', color: '#ffffff', size: 'xs' },
+            { type: 'text', text: 'AUTOMOTIVE WORKSHOP', weight: 'bold', color: '#ffffff', size: 'xs' },
             { type: 'text', text: '🔔 ทดสอบการแจ้งเตือนสำเร็จ!', weight: 'bold', color: '#ffffff', size: 'md', margin: 'xs' }
           ]
         },
@@ -331,10 +331,10 @@ const lineWebhook = async (req, res) => {
         const welcomeOwner = `👑 สวัสดีครับคุณเจ้าของอู่ (ระบบตรวจพบว่าเป็นผู้ดูแลระบบ)!\n\nท่านสามารถสั่งการและดูข้อมูลอู่ได้ทันทีครับ:\n1️⃣ พิมพ์ "สรุป" - ดูภาพรวมงานซ่อมและรายรับ\n2️⃣ พิมพ์ "รถในอู่" - รายชื่อรถที่กำลังซ่อม\n3️⃣ พิมพ์ "อะไหล่" - เช็คสต็อกอะไหล่ใกล้หมด\n4️⃣ พิมพ์ "ทะเบียนรถ" - ดูใบซ่อมเชิงลึก`;
         await replyLineMessage(replyToken, welcomeOwner);
       } else if (userRole === 'customer') {
-        const welcomeCust = `🚗 สวัสดีครับคุณ ${userProfile.fullname}!\n\nยินดีต้อนรับกลับสู่อู่ BT Auto ครับ 😊\n• พิมพ์ "สถานะ" - เช็คความคืบหน้างานซ่อม\n• พิมพ์ "ประวัติ" - ดูประวัติการซ่อมทั้งหมด\n• พิมพ์ "ติดต่อ" - ข้อมูลร้านและเบอร์โทร`;
+        const welcomeCust = `🚗 สวัสดีครับคุณ ${userProfile.fullname}!\n\nยินดีต้อนรับกลับสู่อู่ ระบบจัดการอู่ซ่อมรถ ครับ 😊\n• พิมพ์ "สถานะ" - เช็คความคืบหน้างานซ่อม\n• พิมพ์ "ประวัติ" - ดูประวัติการซ่อมทั้งหมด\n• พิมพ์ "ติดต่อ" - ข้อมูลร้านและเบอร์โทร`;
         await replyLineMessage(replyToken, welcomeCust);
       } else {
-        const welcomeGuest = `ยินดีต้อนรับสู่อู่ BT Auto Garage ครับ! 🎉\n\n📌 ลูกค้า: พิมพ์ "เบอร์โทรศัพท์" (เช่น 0812345678) เพื่อผูกบัญชีรับแจ้งเตือนอัตโนมัติ\n📌 เช็คสถานะ: พิมพ์ "เลขทะเบียนรถ" (เช่น กก 1234)\n📌 เจ้าของร้าน: นำรหัส User ID นี้ไปบันทึกในหน้าเว็บเพื่อเปิดโหมดแอดมินครับ:\n👉 ${userId}`;
+        const welcomeGuest = `ยินดีต้อนรับสู่อู่ ระบบจัดการอู่ซ่อมรถ ครับ! 🎉\n\n📌 ลูกค้า: พิมพ์ "เบอร์โทรศัพท์" (เช่น 0812345678) เพื่อผูกบัญชีรับแจ้งเตือนอัตโนมัติ\n📌 เช็คสถานะ: พิมพ์ "เลขทะเบียนรถ" (เช่น กก 1234)\n📌 เจ้าของร้าน: นำรหัส User ID นี้ไปบันทึกในหน้าเว็บเพื่อเปิดโหมดแอดมินครับ:\n👉 ${userId}`;
         await replyLineMessage(replyToken, welcomeGuest);
       }
       continue;
@@ -356,7 +356,7 @@ const lineWebhook = async (req, res) => {
             const [[incomeMonth]] = await db.query("SELECT SUM(amount) AS total FROM finances WHERE type = 'income' AND status = 'paid' AND MONTH(transaction_date) = MONTH(CURRENT_DATE())");
             const [[lowStock]] = await db.query("SELECT COUNT(*) AS count FROM inventory WHERE stock_qty <= min_qty");
 
-            const summaryMsg = `📊 [สรุปภาพรวมอู่ BT Auto - วันนี้]\n\n• ⏳ รถรอตรวจ/รอราคา: ${pendingCount.count} คัน\n• 🔧 รถกำลังซ่อมบำรุง: ${repairingCount.count} คัน\n• ✅ รถซ่อมเสร็จพร้อมส่ง: ${completedCount.count} คัน\n• 📦 อะไหล่ใกล้หมด: ${lowStock.count} รายการ\n• 💰 รายรับรวมเดือนนี้: ${(parseFloat(incomeMonth.total || 0)).toLocaleString()} บาท\n\n*พิมพ์ "รถในอู่" หรือ "อะไหล่" เพื่อดูรายละเอียด*`;
+            const summaryMsg = `📊 [สรุปภาพรวมอู่ ระบบจัดการอู่ซ่อมรถ - วันนี้]\n\n• ⏳ รถรอตรวจ/รอราคา: ${pendingCount.count} คัน\n• 🔧 รถกำลังซ่อมบำรุง: ${repairingCount.count} คัน\n• ✅ รถซ่อมเสร็จพร้อมส่ง: ${completedCount.count} คัน\n• 📦 อะไหล่ใกล้หมด: ${lowStock.count} รายการ\n• 💰 รายรับรวมเดือนนี้: ${(parseFloat(incomeMonth.total || 0)).toLocaleString()} บาท\n\n*พิมพ์ "รถในอู่" หรือ "อะไหล่" เพื่อดูรายละเอียด*`;
             await replyLineMessage(replyToken, summaryMsg);
           } catch (err) {
             await replyLineMessage(replyToken, 'เกิดข้อผิดพลาดในการดึงข้อมูลสรุป: ' + err.message);
@@ -675,7 +675,7 @@ const lineWebhook = async (req, res) => {
         else if (lowerText.includes('พร้อมเพย์') || lowerText.includes('โอนเงิน') || lowerText.includes('บัญชี') || lowerText.includes('จ่าย') || lowerText.includes('qr')) {
           try {
             const ppNumber = await getSetting('promptpay_number') || '0812345678';
-            const ppName = await getSetting('promptpay_name') || 'BT Auto Garage';
+            const ppName = await getSetting('promptpay_name') || 'ระบบจัดการอู่ซ่อมรถ';
             const bankName = await getSetting('bank_name') || 'ธนาคารกสิกรไทย';
             const bankAcc = await getSetting('bank_account_no') || '-';
 
@@ -701,7 +701,7 @@ const lineWebhook = async (req, res) => {
           }
         }
         else if (lowerText === 'ติดต่อ' || lowerText === '3' || lowerText.includes('แผนที่') || lowerText.includes('เวลาทำการ') || lowerText.includes('เบอร์')) {
-          const contactMsg = `📍 [ข้อมูลการติดต่ออู่ BT Auto Garage]\n\n• เวลาทำการ: จันทร์ - เสาร์ (08:30 - 17:30 น.)\n• เบอร์โทรศัพท์: 081-234-5678\n• ที่อยู่: อู่ซ่อมรถยนต์ BT Auto ถ.พัฒนาการ กทม.\n\nยินดีให้บริการเสมอครับ 😊`;
+          const contactMsg = `📍 [ข้อมูลการติดต่ออู่ ระบบจัดการอู่ซ่อมรถ]\n\n• เวลาทำการ: จันทร์ - เสาร์ (08:30 - 17:30 น.)\n• เบอร์โทรศัพท์: 081-234-5678\n• ที่อยู่: อู่ซ่อมรถยนต์ ระบบจัดการอู่ซ่อมรถ ถ.พัฒนาการ กทม.\n\nยินดีให้บริการเสมอครับ 😊`;
           await replyLineMessage(replyToken, contactMsg);
         }
         else if (lowerText.includes('ประเมินราคา') || lowerText.includes('ตีราคา') || lowerText.includes('ค่าซ่อม')) {
@@ -709,7 +709,7 @@ const lineWebhook = async (req, res) => {
           await replyLineMessage(replyToken, quoteMsg);
         }
         else if (lowerText.includes('บริการ') || lowerText.includes('ซ่อมอะไร')) {
-          const serviceMsg = `🛠️ [บริการมาตรฐานครบวงจร BT Auto Garage]\n\n1. 🔍 ตรวจเช็คเครื่องยนต์ ระบบไฟฟ้า และแอร์\n2. 🎨 เคาะ พ่นสีตัวถัง ซ่อมรอยชน ลบรอยขีดข่วน\n3. ⚙️ ซ่อมช่วงล่าง เบรก คลัตช์ โช้คอัพ\n4. 🛢️ เปลี่ยนถ่ายน้ำมันเครื่อง ไส้กรอง และของเหลวทั้งระบบ\n\nยินดีให้บริการเสมอครับ 😊`;
+          const serviceMsg = `🛠️ [บริการมาตรฐานครบวงจร ระบบจัดการอู่ซ่อมรถ]\n\n1. 🔍 ตรวจเช็คเครื่องยนต์ ระบบไฟฟ้า และแอร์\n2. 🎨 เคาะ พ่นสีตัวถัง ซ่อมรอยชน ลบรอยขีดข่วน\n3. ⚙️ ซ่อมช่วงล่าง เบรก คลัตช์ โช้คอัพ\n4. 🛢️ เปลี่ยนถ่ายน้ำมันเครื่อง ไส้กรอง และของเหลวทั้งระบบ\n\nยินดีให้บริการเสมอครับ 😊`;
           await replyLineMessage(replyToken, serviceMsg);
         }
         else if (lowerText.includes('เจ้าของร้าน') || lowerText.includes('แอดมิน') || lowerText.includes('admin')) {
@@ -730,7 +730,7 @@ const lineWebhook = async (req, res) => {
             const [[customer]] = await db.query('SELECT * FROM customers WHERE REPLACE(REPLACE(phone, "-", ""), " ", "") = ?', [cleanPhone]);
             if (customer) {
               await db.query('UPDATE customers SET line_id = ? WHERE id = ?', [userId, customer.id]);
-              const successMsg = `สวัสดีครับคุณ ${customer.fullname}! ✨\n\nระบบได้เชื่อมต่อบัญชี LINE ของท่านเข้ากับอู่ BT Auto เรียบร้อยแล้ว 🎉\n\nหลังจากนี้ท่านสามารถพิมพ์ "สถานะ" เพื่อเช็คความคืบหน้ารถ และจะได้รับแจ้งเตือนอัตโนมัติเมื่อรถซ่อมเสร็จครับ 😊`;
+              const successMsg = `สวัสดีครับคุณ ${customer.fullname}! ✨\n\nระบบได้เชื่อมต่อบัญชี LINE ของท่านเข้ากับอู่ ระบบจัดการอู่ซ่อมรถ เรียบร้อยแล้ว 🎉\n\nหลังจากนี้ท่านสามารถพิมพ์ "สถานะ" เพื่อเช็คความคืบหน้ารถ และจะได้รับแจ้งเตือนอัตโนมัติเมื่อรถซ่อมเสร็จครับ 😊`;
               await replyLineMessage(replyToken, successMsg);
             } else {
               const notFoundMsg = `ขออภัยครับ ไม่พบเบอร์โทรศัพท์ "${rawText}" ในฐานข้อมูลลูกค้าอู่\n\nกรุณาแจ้งเบอร์โทรศัพท์ที่ลงทะเบียนไว้กับอู่ หรือติดต่อเจ้าหน้าที่ครับ`;
@@ -742,12 +742,12 @@ const lineWebhook = async (req, res) => {
         }
 
         else if (lowerText.includes('ติดต่อ') || lowerText.includes('แผนที่') || lowerText.includes('เวลา') || lowerText.includes('เบอร์')) {
-          const contactMsg = `📍 [ข้อมูลการติดต่ออู่ BT Auto Garage]\n\n• เวลาทำการ: จันทร์ - เสาร์ (08:30 - 17:30 น.)\n• เบอร์โทรศัพท์: 081-234-5678\n• ที่อยู่: อู่ซ่อมรถยนต์ BT Auto ถ.พัฒนาการ กทม.\n\nยินดีให้บริการเสมอครับ 😊`;
+          const contactMsg = `📍 [ข้อมูลการติดต่ออู่ ระบบจัดการอู่ซ่อมรถ]\n\n• เวลาทำการ: จันทร์ - เสาร์ (08:30 - 17:30 น.)\n• เบอร์โทรศัพท์: 081-234-5678\n• ที่อยู่: อู่ซ่อมรถยนต์ ระบบจัดการอู่ซ่อมรถ ถ.พัฒนาการ กทม.\n\nยินดีให้บริการเสมอครับ 😊`;
           await replyLineMessage(replyToken, contactMsg);
         }
         else if (lowerText.includes('พร้อมเพย์') || lowerText.includes('โอนเงิน') || lowerText.includes('บัญชี') || lowerText.includes('จ่าย') || lowerText.includes('qr')) {
           const ppNumber = await getSetting('promptpay_number') || '0812345678';
-          const ppName = await getSetting('promptpay_name') || 'BT Auto Garage';
+          const ppName = await getSetting('promptpay_name') || 'ระบบจัดการอู่ซ่อมรถ';
           const bankName = await getSetting('bank_name') || 'ธนาคารกสิกรไทย';
           const bankAcc = await getSetting('bank_account_no') || '-';
           const payMsg = `💳 [ช่องทางการชำระเงิน & โอนมัดจำ]\n\n• พร้อมเพย์ (PromptPay): ${ppNumber}\n• ชื่อบัญชี: ${ppName}\n• บัญชีธนาคาร: ${bankName} (${bankAcc})\n\n*เมื่อโอนเงินเรียบร้อยแล้ว ส่งสลิปแจ้งในแชทนี้ได้เลยครับ ขอบพระคุณครับ 🙏*`;
@@ -758,7 +758,7 @@ const lineWebhook = async (req, res) => {
           await replyLineMessage(replyToken, quoteMsg);
         }
         else if (lowerText.includes('บริการ') || lowerText.includes('ซ่อมอะไร')) {
-          const serviceMsg = `🛠️ [บริการมาตรฐานครบวงจร BT Auto Garage]\n\n1. 🔍 ตรวจเช็คเครื่องยนต์ ระบบไฟฟ้า และแอร์\n2. 🎨 เคาะ พ่นสีตัวถัง ซ่อมรอยชน ลบรอยขีดข่วน\n3. ⚙️ ซ่อมช่วงล่าง เบรก คลัตช์ โช้คอัพ\n4. 🛢️ เปลี่ยนถ่ายน้ำมันเครื่อง ไส้กรอง และของเหลวทั้งระบบ\n\nยินดีให้บริการเสมอครับ 😊`;
+          const serviceMsg = `🛠️ [บริการมาตรฐานครบวงจร ระบบจัดการอู่ซ่อมรถ]\n\n1. 🔍 ตรวจเช็คเครื่องยนต์ ระบบไฟฟ้า และแอร์\n2. 🎨 เคาะ พ่นสีตัวถัง ซ่อมรอยชน ลบรอยขีดข่วน\n3. ⚙️ ซ่อมช่วงล่าง เบรก คลัตช์ โช้คอัพ\n4. 🛢️ เปลี่ยนถ่ายน้ำมันเครื่อง ไส้กรอง และของเหลวทั้งระบบ\n\nยินดีให้บริการเสมอครับ 😊`;
           await replyLineMessage(replyToken, serviceMsg);
         }
         else if (lowerText.includes('เจ้าของร้าน') || lowerText.includes('แอดมิน') || lowerText.includes('admin')) {
@@ -792,7 +792,7 @@ const lineWebhook = async (req, res) => {
               const msg = `🚗 ข้อมูลสถานะรถทะเบียน "${r.license_plate}" (${r.brand} ${r.model})\n\n• เลขที่ใบซ่อม: #${r.id}\n• สถานะปัจจุบัน: ${statusText}\n• รายการ: ${r.description}\n\n💡 *ต้องการผูกบัญชี LINE เพื่อรับแจ้งเตือนอัตโนมัติ?*\n👉 กรุณาพิมพ์ "เบอร์โทรศัพท์ 10 หลัก" ที่ลงทะเบียนไว้ส่งมาได้เลยครับ`;
               await replyLineMessage(replyToken, msg);
             } else {
-              const defaultHelp = `ยินดีต้อนรับสู่อู่ BT Auto ครับ 😊\n\n📌 ลูกค้า: พิมพ์ "เบอร์โทรศัพท์ 10 หลัก" (เช่น 0845678901) เพื่อผูกบัญชีรับแจ้งเตือนอัตโนมัติ\n📌 เช็คสถานะ: พิมพ์ "เลขทะเบียนรถ" (เช่น 9999)\n📌 ขอเลขบัญชี: พิมพ์ "พร้อมเพย์" หรือ "โอนเงิน"\n📌 ติดต่อเรา: พิมพ์ "ติดต่อ" หรือ "แผนที่"`;
+              const defaultHelp = `ยินดีต้อนรับสู่อู่ ระบบจัดการอู่ซ่อมรถ ครับ 😊\n\n📌 ลูกค้า: พิมพ์ "เบอร์โทรศัพท์ 10 หลัก" (เช่น 0845678901) เพื่อผูกบัญชีรับแจ้งเตือนอัตโนมัติ\n📌 เช็คสถานะ: พิมพ์ "เลขทะเบียนรถ" (เช่น 9999)\n📌 ขอเลขบัญชี: พิมพ์ "พร้อมเพย์" หรือ "โอนเงิน"\n📌 ติดต่อเรา: พิมพ์ "ติดต่อ" หรือ "แผนที่"`;
               await replyLineMessage(replyToken, defaultHelp);
             }
           } catch (err) {

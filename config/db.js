@@ -244,7 +244,7 @@ function initSqliteFallback() {
       ('line_channel_token', ''),
       ('line_channel_secret', ''),
       ('promptpay_number', '0812345678'),
-      ('promptpay_name', 'บีที ออโต้ เซอร์วิส (GarageFlow)');
+      ('promptpay_name', 'ระบบจัดการอู่ซ่อมรถ');
     `);
 
     sqliteDb.prepare(`

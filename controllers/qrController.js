@@ -7,7 +7,7 @@ exports.generatePromptPayQR = async (req, res) => {
     const { amount, promptpay_target, note } = req.query;
 
     let target = promptpay_target;
-    let recipientName = 'BT Auto Garage';
+    let recipientName = 'ระบบจัดการอู่ซ่อมรถ';
 
     try {
       const [rows] = await db.query('SELECT `key`, value FROM settings');
