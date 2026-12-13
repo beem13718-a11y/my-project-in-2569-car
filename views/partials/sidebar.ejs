@@ -83,28 +83,14 @@
     
     <div class="menu-block">
       <ul class="sidebar-menu">
-        <li class="menu-item <%= typeof activePage !== 'undefined' && activePage === 'attendance' ? 'active' : '' %>">
+        <li class="menu-item <%= typeof activePage !== 'undefined' && (activePage === 'attendance' || activePage === 'mechanics') ? 'active' : '' %>">
           <a href="/attendance">
-            <i class="fa-solid fa-clipboard-user text-primary"></i>
-            <span>เช็คชื่อเข้างาน</span>
+            <i class="fa-solid fa-users-gear text-primary"></i>
+            <span>พนักงาน</span>
           </a>
         </li>
       </ul>
     </div>
-
-    <% if (typeof user !== 'undefined' && user && user.role === 'owner') { %>
-      
-      <div class="menu-block">
-        <ul class="sidebar-menu">
-          <li class="menu-item <%= typeof activePage !== 'undefined' && activePage === 'mechanics' ? 'active' : '' %>">
-            <a href="/mechanics">
-              <i class="fa-solid fa-user-gear text-info"></i>
-              <span>จัดการพนักงาน & ค่าจ้าง</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-    <% } %>
 
     
     <div class="menu-block">

@@ -153,14 +153,9 @@
           <a href="/finances" class="top-nav-link <%= typeof activePage !== 'undefined' && activePage === 'finances' ? 'active' : '' %>">
             <i class="fa-solid fa-wallet text-success"></i> การเงิน
           </a>
-          <a href="/attendance" class="top-nav-link <%= typeof activePage !== 'undefined' && activePage === 'attendance' ? 'active' : '' %>">
-            <i class="fa-solid fa-clipboard-user text-primary"></i> เช็คชื่อ
+          <a href="/attendance" class="top-nav-link <%= typeof activePage !== 'undefined' && (activePage === 'attendance' || activePage === 'mechanics') ? 'active' : '' %>">
+            <i class="fa-solid fa-users-gear text-primary"></i> พนักงาน
           </a>
-          <% if (typeof user !== 'undefined' && user && user.role === 'owner') { %>
-            <a href="/mechanics" class="top-nav-link <%= typeof activePage !== 'undefined' && activePage === 'mechanics' ? 'active' : '' %>">
-              <i class="fa-solid fa-user-gear text-info"></i> ช่างซ่อม
-            </a>
-          <% } %>
         </nav>
         
         <div class="header-right d-flex align-items-center gap-3">
@@ -262,7 +257,7 @@
           const path = window.location.pathname;
           document.querySelectorAll('.top-nav .top-nav-link').forEach(function (link) {
             const href = link.getAttribute('href');
-            if (href && href !== '/' && (path === href || path.startsWith(href + '/'))) {
+            if (href && href !== '/' && (path === href || path.startsWith(href + '/') || (href === '/attendance' && (path === '/mechanics' || path.startsWith('/mechanics/'))))) {
               link.classList.add('active');
             }
           });
