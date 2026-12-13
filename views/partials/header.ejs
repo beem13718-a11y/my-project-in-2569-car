@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   
   
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Kanit:ital,wght@0,600;0,700;0,800;1,800&family=Orbitron:wght@700&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Kanit:ital,wght@0,600;0,700;0,800;1,800&family=Orbitron:wght@700&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <style>
     .top-header {
@@ -24,23 +24,53 @@
       border-bottom: 1.5px solid rgba(56, 189, 248, 0.45) !important;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
     }
+    .racing-brand-wrap {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      padding: 1px 8px 1px 6px;
+      z-index: 1;
+    }
+    .racing-brand-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0 8px 10px 0;
+      background: linear-gradient(112deg, transparent 50%, #dc2626 50%, #dc2626 58%, transparent 58%, transparent 61%, #64748b 61%, #64748b 68%, transparent 68%);
+      transform: skewX(-10deg);
+      z-index: -1;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .racing-brand-wrap::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 3px;
+      bottom: 9px;
+      height: 1.5px;
+      background: linear-gradient(90deg, #dc2626 0%, #dc2626 68%, #94a3b8 68%, #94a3b8 100%);
+      transform: skewX(-18deg);
+      pointer-events: none;
+    }
     .top-header-brand-title {
-      font-family: 'Kanit', 'Prompt', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 800;
+      font-family: 'Chakra Petch', 'Kanit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
       font-style: italic;
       color: #ffffff;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
-      line-height: 1.1;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+      line-height: 1.15;
+      transform: skewX(-6deg);
     }
     .top-header-brand-sub {
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.36rem;
+      font-size: 0.34rem;
       font-weight: 700;
-      color: #ef4444;
+      font-style: italic;
+      color: #e2e8f0;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 1);
-      letter-spacing: 0.5px;
-      margin-top: 2px;
+      letter-spacing: 0.45px;
+      margin-top: 4px;
       white-space: nowrap;
     }
     .top-header .top-nav-link {
@@ -89,7 +119,7 @@
           </button>
           <div class="h5 m-0 text-main font-weight-bold d-flex align-items-center gap-2">
             <div style="width: 48px; height: 48px; border-radius: 8px; background: transparent; border: none; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;"><img src="/images/logo-shield-car.jpg" alt="โลโก้ระบบจัดการอู่ซ่อมรถ" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div>
-            <div class="d-flex flex-column"><span class="top-header-brand-title">ระบบจัดการอู่ซ่อมรถ</span><span class="top-header-brand-sub d-none d-sm-inline">AUTOMOTIVE WORKSHOP MANAGEMENT SYSTEM</span></div>
+            <div class="racing-brand-wrap"><span class="top-header-brand-title">ระบบจัดการอู่ซ่อมรถ</span><span class="top-header-brand-sub d-none d-sm-inline">AUTOMOTIVE WORKSHOP MANAGEMENT SYSTEM</span></div>
           </div>
         </div>
 
