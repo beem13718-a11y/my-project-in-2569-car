@@ -1282,5 +1282,9 @@ select.form-glass {
 }
 
 .top-nav-link {
-  font-size: 0.96rem !important;
+  font-size: 0.86rem !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  padding: 6px 8px !important;
+  gap: 5px !important;
 }
